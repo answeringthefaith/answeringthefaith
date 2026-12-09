@@ -1,0 +1,11 @@
+{%- comment -%}
+  Shared lists used by every page.
+  arts    = all articles, newest first
+  allcats = every category / sub-category page (the small index.html files in /articles/...)
+{%- endcomment -%}
+{%- assign arts = site.articles | sort: "date" | reverse -%}
+{%- assign allcats = site.pages | where: "layout", "category" | sort: "order" -%}
+{%- comment -%} tag_urls = "|" list of the tag pages that exist (made by make-tag-pages.py), so tag links never point at a missing page. {%- endcomment -%}
+{%- assign tag_pages = site.pages | where: "layout", "tag" -%}
+{%- assign tag_urls = "|" -%}
+{%- for tp in tag_pages -%}{%- assign tag_urls = tag_urls | append: tp.url | append: "|" -%}{%- endfor -%}
