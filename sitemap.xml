@@ -1,0 +1,37 @@
+---
+layout: null
+sitemap: false
+---
+{%- include data.html -%}
+{%- assign newest = arts | first -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for p in site.pages -%}
+{%- assign sm_skip = false -%}
+  {%- if p.layout == 'tag' -%}
+    {%- assign sm_tag = p.tag -%}
+    {%- assign sm_tn = site.articles | where_exp: "a", "a.tags contains sm_tag" -%}
+    {%- assign sm_min = site.tag_min_articles | default: 2 -%}
+    {%- if sm_tn.size < sm_min -%}{%- assign sm_skip = true -%}{%- endif -%}
+  {%- endif -%}
+  {%- unless p.url contains '.' or p.sitemap == false or sm_skip %}
+  {%- assign lm = "" -%}
+  {%- if p.url == '/' or p.url == '/articles/' or p.url == '/tags/' -%}
+    {%- assign lm = newest.updated | default: newest.date | date_to_xmlschema -%}
+  {%- elsif p.layout == 'tag' -%}
+    {%- assign lm_a = arts | where_exp: "a", "a.tags contains sm_tag" | first -%}
+    {%- if lm_a -%}{%- assign lm = lm_a.updated | default: lm_a.date | date_to_xmlschema -%}{%- endif -%}
+  {%- elsif p.layout == 'category' -%}
+    {%- assign cm_pp = p.path | split: "/" -%}
+    {%- assign cm_pre = "_articles/" | append: cm_pp[1] | append: "/" -%}
+    {%- if cm_pp.size == 4 -%}{%- assign cm_pre = cm_pre | append: cm_pp[2] | append: "/" -%}{%- endif -%}
+    {%- assign cm_a = arts | where_exp: "a", "a.relative_path contains cm_pre" | first -%}
+    {%- if cm_a -%}{%- assign lm = cm_a.updated | default: cm_a.date | date_to_xmlschema -%}{%- endif -%}
+  {%- endif %}
+  <url><loc>{{ p.url | absolute_url }}</loc>{% if lm != "" %}<lastmod>{{ lm }}</lastmod>{% endif %}</url>
+{%- endunless -%}
+{%- endfor -%}
+{%- for a in site.articles %}
+  <url><loc>{{ a.url | absolute_url }}</loc><lastmod>{{ a.updated | default: a.date | date_to_xmlschema }}</lastmod></url>
+{%- endfor %}
+</urlset>

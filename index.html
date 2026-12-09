@@ -1,0 +1,59 @@
+---
+layout: default
+title: Home
+---
+{% include data.html %}
+<h1 class="sr-only">Answering the Faith: Christian Apologetics, Biblical Theology and Islamic Critique</h1>
+<div class="layout"><div class="col-main">
+<section id="latest">
+    <div class="grid" id="articles" data-per="14">
+  {%- for p in arts %}
+    {% include card.html art=p %}
+  {%- endfor %}
+    <div class="more-row" id="more-row">
+      <button class="more-btn" id="more" type="button">More articles</button>
+      <button class="more-btn" id="less" type="button" style="display:none">Show less</button>
+    </div>
+  </div>
+  <p class="all-link"><a href="{{ '/articles/' | relative_url }}">Browse all articles →</a></p>
+</section>
+
+{% include verse-bar.html cls="vd" id="vd" %}
+<div class="rss-row vd"><a class="rss-btn" href="{{ '/feed/articles.xml' | relative_url }}" aria-label="RSS feed" title="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 4a15 15 0 0 1 15 15"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a></div>
+</div><aside class="col-side" id="side">
+{% include main-categories.html %}
+
+<section id="topics">
+  <div class="sec-head"><h2>Featured Posts</h2></div>
+  <div class="topics">
+  {%- for p in arts limit: 12 -%}
+    <a href="{{ p.url | relative_url }}" class="topic"{% if forloop.index > 3 %} style="display:none"{% endif %}><b>{{ p.title }}</b><span>{{ p.excerpt | strip_html }}</span></a>
+  {%- endfor -%}
+  </div>
+</section>
+</aside></div>
+{% include verse-bar.html cls="vm" id="vm" %}
+<div class="rss-row vm"><a class="rss-btn" href="{{ '/feed/articles.xml' | relative_url }}" aria-label="RSS feed" title="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 4a15 15 0 0 1 15 15"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></a></div>
+<script>window.VERSES={{ site.data.verses | jsonify }};</script>
+<script>
+(function(){
+  var c=document.querySelector("#topics .topics"); if(!c) return;
+  var items=[].slice.call(c.children), n=items.length; if(n<=3) return;
+  var SLOT=300000;
+  c.style.transition="opacity .35s";
+  function render(fade){
+    var start=(Math.floor(Date.now()/SLOT)*3)%n;
+    var swap=function(){
+      items.forEach(function(el){el.style.display="none";});
+      for(var i=0;i<3;i++) items[(start+i)%n].style.display="";
+      c.style.opacity=1;
+    };
+    if(fade){c.style.opacity=0;setTimeout(swap,350);}else swap();
+  }
+  render(false);
+  (function tick(){
+    var ms=SLOT-(Date.now()%SLOT);
+    setTimeout(function(){render(true);tick();},ms+50);
+  })();
+})();
+</script>

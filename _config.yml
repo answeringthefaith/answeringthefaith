@@ -1,0 +1,59 @@
+title: Answering the Faith
+lang: en
+site_name: "Answering the Faith"
+description: Islamic critique, Christian apologetics, biblical theology, doctrinal studies, and in-depth research by Anthony William.
+author: Anthony William
+# CHANGE THIS to your fuller name (middle name or initial) and keep it identical everywhere.
+author_full: "Anthony William"
+# Your real profile links. While the list is empty ([]), nothing is written to the structured data.
+# To switch it on: delete the [] and use the format below, e.g.
+# author_links:
+#   - "https://www.facebook.com/your-profile"
+#   - "https://www.linkedin.com/in/your-profile"
+#   - "https://x.com/your-handle"
+author_links: []
+# Tag pages with fewer articles than this are kept out of Google (noindex) and out of the sitemap.
+tag_min_articles: 2
+whatsapp: "255703338311"
+email: anthonywilliam8311@gmail.com
+verse_text: "Be ready always to give an answer to every man that asketh you a reason of the hope that is in you with meekness and fear."
+verse_ref: "1 Peter 3:15 (KJV)"
+
+# If the site lives at https://USER.github.io/REPO/ set baseurl: "/REPO". For USER.github.io leave it empty.
+baseurl: ""
+url: "https://reasonedfaith.blog"
+
+# ARTICLES live in the _articles folder (folders inside it = categories).
+# Their web address is built from the folder path with no .html and no #:
+#   _articles/islamic-dilemma/my-article.html  ->  /articles/islamic-dilemma/my-article/
+collections:
+  articles:
+    output: true
+    permalink: /articles/:path/
+
+defaults:
+  - scope:
+      path: ""
+      type: "articles"
+    values:
+      layout: "article"
+
+# Publish an article even if its date is today/tomorrow (time zones can otherwise hide it).
+future: true
+# Excerpts come only from the "excerpt:" line you write at the top of an article.
+excerpt_separator: ""
+
+plugins:
+  - jekyll-sitemap         # fallback; your own sitemap.xml overrides it
+  - jekyll-feed
+  - jekyll-redirect-from
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+exclude: [README.md, HOW-TO-POST-ARTICLES.md, Gemfile, Gemfile.lock, _templates, scripts, vendor, node_modules]
+
+feed:
+  collections:
+    - articles

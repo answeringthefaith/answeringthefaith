@@ -1,0 +1,17 @@
+---
+layout: default
+title: Page not found
+permalink: /404.html
+noindex: true
+sitemap: false
+---
+{% include data.html %}
+<div class="ap"><h1 style="font-family:var(--serif)">Page not found</h1>
+<p>That address does not exist. Try the <a href="{{ '/articles/' | relative_url }}">list of all articles</a> or the search icon at the top.</p>
+<h2 style="font-family:var(--serif)">Latest articles</h2>
+<ul>
+{%- for a in arts limit: 6 %}
+  <li><a href="{{ a.url | relative_url }}">{{ a.title }}</a></li>
+{%- endfor %}
+</ul>
+<p><a class="back" href="{{ '/' | relative_url }}">← Back to home</a></p></div>
