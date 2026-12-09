@@ -1,0 +1,33 @@
+---
+layout: default
+---
+{%- comment -%}
+  One layout for every tag page (/tags/<tag>/). The tiny page files are made by make-tag-pages.py.
+  Each page file only needs:  layout: tag  and  tag: "Exact Tag Name"
+{%- endcomment -%}
+{% include data.html %}
+{%- assign tg = page.tag -%}
+{%- assign tl = arts | where_exp: "a", "a.tags contains tg" -%}
+<div class="layout"><div class="col-main">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="{{ '/' | relative_url }}">Home</a> /
+    <a href="{{ '/tags/' | relative_url }}">Tags</a> / {{ tg }}
+  </nav>
+  <div class="sec-head"><h1>{{ tg }}</h1></div>
+  <p class="cp-desc">{{ tl.size }} {% if tl.size == 1 %}article{% else %}articles{% endif %} tagged &ldquo;{{ tg }}&rdquo; on Answering the Faith.</p>
+
+  <div class="grid" id="articles">
+  {%- for a in tl %}
+    {% include card.html art=a %}
+  {%- else %}
+    <p class="cp-empty">No articles use this tag yet.</p>
+  {%- endfor %}
+  </div>
+  <p class="cp-desc" style="margin-top:28px"><a href="{{ '/tags/' | relative_url }}">&larr; Browse all tags</a></p>
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"CollectionPage","name":{{ tg | jsonify }},"url":{{ page.url | absolute_url | jsonify }},"isPartOf":{"@type":"WebSite","name":"Answering the Faith","url":"{{ site.url }}/"}}
+  </script>
+</div><aside class="col-side">
+{% include main-categories.html %}
+</aside></div>
