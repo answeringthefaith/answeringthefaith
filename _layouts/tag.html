@@ -26,7 +26,7 @@ layout: default
   <p class="cp-desc" style="margin-top:28px"><a href="{{ '/tags/' | relative_url }}">&larr; Browse all tags</a></p>
 
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"CollectionPage","name":{{ tg | jsonify }},"url":{{ page.url | absolute_url | jsonify }},"isPartOf":{"@type":"WebSite","name":"Answering the Faith","url":"{{ site.url }}/"}}
+  {"@context":"https://schema.org","@type":"CollectionPage","name":{{ tg | jsonify }},"url":{{ page.url | absolute_url | jsonify }},"isPartOf":{"@type":"WebSite","name":"Answering the Faith","url":"{{ '/' | absolute_url }}"}}
   </script>
 </div><aside class="col-side">
 {% include main-categories.html %}
