@@ -52,8 +52,7 @@ jobs:
           JEKYLL_ENV: production
 
       - name: Check the IndexNow key file is in the build
-        run: test -s _site/0dc4113be0e18076ab9a873acbb9cebc.txt
-
+        run: test -s _site/1a6022320a42461aa4d08b80ff895571
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
 
