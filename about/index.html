@@ -1,0 +1,55 @@
+---
+layout: default
+title: About
+excerpt: Why Answering the Faith exists, what it covers, and where to start reading. A personal introduction from the author.
+---
+<div class="ap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a> / About</nav>
+  <h1 style="font-family:var(--serif)">About Answering the Faith</h1>
+  <p class="ap-lead">Answering the Faith is a Christian apologetics and biblical theology site. Hello, I’m {{ site.author_full }}. This site is where I put in writing what I have studied about the Christian faith, and how it answers the hard questions people ask.</p>
+
+  <section class="author-card" aria-labelledby="author-profile-title">
+    <h2 id="author-profile-title" class="ac-title">Author and editorial approach</h2>
+    <p><strong>{{ site.author_full }}</strong> is the author and editor of Answering the Faith. The site publishes research-led writing on Christian apologetics, biblical theology, and comparative study of religious texts.</p>
+    <p>Articles aim to identify the texts and sources used, distinguish primary evidence from interpretation, and represent opposing positions fairly. The site does not claim academic credentials that are not stated here. Readers are encouraged to consult the cited sources and submit corrections through the contact page.</p>
+    {% if site.author_links.size > 0 %}<p>Author profiles: {% for l in site.author_links %}<a rel="me noopener" href="{{ l }}">{{ l | replace: 'https://www.', '' | replace: 'https://', '' | split: '/' | first }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>{% endif %}
+  </section>
+
+  <h2>Why this site exists</h2>
+  <p>Questions about God, Jesus, the Bible and other religions deserve serious answers, not slogans. Answering the Faith exists to give those answers in writing: carefully researched, clearly explained, and open to checking.</p>
+  <p>I believe that faith and careful thinking belong together. The verse that guides this work is 1 Peter 3:15: be ready to give a reason for the hope that is in you, “with meekness and fear.” That means answering honestly, with evidence, and with respect for the person asking.</p>
+
+  <h2>What you will find here</h2>
+  <p>Long, carefully sourced articles on questions such as:</p>
+  <ul>
+    <li>Who Jesus claimed to be, and what the first Christians believed about him.</li>
+    <li>The Trinity, the incarnation and the biblical teaching about God.</li>
+    <li>What the early chapters of Genesis say, and how they relate to history and archaeology.</li>
+    <li>How the Quran and the Islamic tradition compare with the Bible, based on the Islamic sources themselves.</li>
+    <li>How Hindu traditions look when read next to the biblical account.</li>
+  </ul>
+
+  <h2>How I try to write</h2>
+  <p>I try to quote the sources and give references, so that you do not have to take my word for anything. I try to state other views the way their own followers would state them. If an argument is weak, I say so, even when Christians often use it. And if I get something wrong, I want to know so that I can correct it.</p>
+  <h2>Where to start</h2>
+  <ul class="start-list">
+    <li><a href="{{ '/articles/bible-study/did-jesus-claim-to-be-god/' | relative_url }}">Did Jesus claim to be God? →</a></li>
+    <li><a href="{{ '/articles/christian-theology/deity-and-authority-of-jesus-christ/' | relative_url }}">The Deity and Authority of Jesus Christ →</a></li>
+    <li><a href="{{ '/articles/genesis/archaeology-and-genesis/' | relative_url }}">Archaeology and Genesis →</a></li>
+    <li><a href="{{ '/articles/' | relative_url }}">Browse all articles →</a></li>
+  </ul>
+ 
+  <h2>A word to readers of other faiths</h2>
+  <p>Some of these subjects are sensitive. I criticise ideas and sources, not people. You are welcome here, and you are welcome to disagree and tell me where you think I am mistaken.</p>
+
+  {% if site.author_links.size > 0 %}
+  <h2>Elsewhere</h2>
+  <ul>
+    {% for l in site.author_links %}<li><a rel="me noopener" href="{{ l }}">{{ l | replace: 'https://www.', '' | replace: 'https://', '' | split: '/' | first }}</a></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  <h2>Get in touch</h2>
+  <p>Questions, corrections, or an idea for a future article? Please <a href="{{ '/contact/' | relative_url }}">contact me</a>.</p>
+</div>
