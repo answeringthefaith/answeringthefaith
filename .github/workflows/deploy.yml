@@ -23,24 +23,28 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Get the code
+        uses: actions/checkout@v4
         with:
-          fetch-depth: 2          # IndexNow needs the previous commit to see what changed
+          fetch-depth: 2
 
-      - uses: actions/setup-python@v5
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Check articles
         run: python3 scripts/check_content.py
 
-      - uses: ruby/setup-ruby@v1
+      - name: Set up Ruby and gems
+        uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3"
           bundler-cache: true
 
-      - uses: actions/configure-pages@v5
+      - name: Set up Pages
         id: pages
+        uses: actions/configure-pages@v5
 
       - name: Build site
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
@@ -48,12 +52,10 @@ jobs:
           JEKYLL_ENV: production
 
       - name: Check the IndexNow key file is in the build
-        run: |
-          key_file=$(ls _site/*.txt | head -n 1)
-          echo "Key file: $key_file"
-          test -s "$key_file"
+        run: test -s _site/0dc4113be0e18076ab9a873acbb9cebc.txt
 
-      - uses: actions/upload-pages-artifact@v3
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
 
   deploy:
     needs: build
@@ -62,22 +64,24 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - id: deployment
+      - name: Deploy to GitHub Pages
+        id: deployment
         uses: actions/deploy-pages@v4
 
   indexnow:
     needs: deploy
     runs-on: ubuntu-latest
-    continue-on-error: true       # a failed ping never breaks the site
+    continue-on-error: true
     steps:
-      - uses: actions/checkout@v4
+      - name: Get the code
+        uses: actions/checkout@v4
         with:
           fetch-depth: 2
 
       - name: Wait for the new pages to go live
         run: sleep 45
 
-      - name: Send new and changed pages to IndexNow (Bing, Yandex, Seznam, Naver)
+      - name: Send new and changed pages to IndexNow
         run: |
           if [ "${{ inputs.indexnow_all }}" = "true" ]; then
             python3 scripts/indexnow.py --all
