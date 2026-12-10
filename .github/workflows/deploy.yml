@@ -1,0 +1,86 @@
+name: Build, deploy and notify search engines
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      indexnow_all:
+        description: "Send EVERY page to IndexNow (leave off for normal runs)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2          # IndexNow needs the previous commit to see what changed
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check articles
+        run: python3 scripts/check_content.py
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - uses: actions/configure-pages@v5
+        id: pages
+
+      - name: Build site
+        run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
+        env:
+          JEKYLL_ENV: production
+
+      - name: Check the IndexNow key file is in the build
+        run: |
+          key_file=$(ls _site/*.txt | head -n 1)
+          echo "Key file: $key_file"
+          test -s "$key_file"
+
+      - uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    continue-on-error: true       # a failed ping never breaks the site
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Wait for the new pages to go live
+        run: sleep 45
+
+      - name: Send new and changed pages to IndexNow (Bing, Yandex, Seznam, Naver)
+        run: |
+          if [ "${{ inputs.indexnow_all }}" = "true" ]; then
+            python3 scripts/indexnow.py --all
+          else
+            python3 scripts/indexnow.py --changed
+          fi
