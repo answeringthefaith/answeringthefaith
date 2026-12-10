@@ -5,6 +5,7 @@ Used by .github/workflows/deploy.yml after every successful deploy. You can also
 
     python3 scripts/indexnow.py --changed          # pages changed since the last commit
     python3 scripts/indexnow.py --all              # every page in the sitemap
+    python3 scripts/indexnow.py --check            # test that the key file opens on the live site
     python3 scripts/indexnow.py --dry-run --all    # show what would be sent, send nothing
     python3 scripts/indexnow.py https://answeringthefaith.blog/articles/x/y/   # specific URLs
 
@@ -31,6 +32,23 @@ def find_key():
         if KEY_RE.fullmatch(stem) and f.read_text(encoding="utf-8").strip() == stem:
             return stem
     sys.exit("No IndexNow key file found. Expected a root file like <key>.txt that contains <key>.")
+
+
+def check_key_online(base, key):
+    """Open the key file on the live site, exactly like the search engine will."""
+    link = f"{base}/{key}.txt"
+    try:
+        with urllib.request.urlopen(link, timeout=30) as r:
+            body = r.read().decode("utf-8", "replace").strip()
+            ok = r.status == 200 and body == key
+            print(f"Key file check: {link} -> HTTP {r.status}, content {'MATCHES' if body == key else 'DOES NOT MATCH'}")
+            if r.geturl().rstrip('/') != link:
+                print(f"   (redirected to {r.geturl()})")
+            return ok
+    except Exception as e:
+        print(f"Key file check: {link} -> FAILED ({e})")
+        print("   The site is not serving the key file. IndexNow will be rejected until this opens in a browser.")
+        return False
 
 
 def sitemap_urls(base):
@@ -79,6 +97,9 @@ def main():
 
     if "--all" in args:
         urls = sitemap_urls(base)
+    elif "--check" in args:
+        check_key_online(base, key)
+        return
     elif "--changed" in args or not args:
         urls = changed_urls(base)
     else:
@@ -87,6 +108,9 @@ def main():
     urls = [u for u in dict.fromkeys(urls) if u.startswith(base + "/") or u == base]
     if not urls:
         print("IndexNow: no changed pages to submit.")
+        print("   Only changed articles and category/home pages are sent. If you only changed")
+        print("   workflow, script, CSS or layout files, nothing is sent. To send everything:")
+        print("   Actions > Run workflow > tick 'Send EVERY page to IndexNow'.")
         return
 
     print(f"IndexNow: {len(urls)} URL(s) for {host}")
@@ -96,6 +120,8 @@ def main():
         print(f"   ... and {len(urls) - 20} more")
     if dry:
         return
+
+    check_key_online(base, key)
 
     for i in range(0, len(urls), 10000):
         body = json.dumps({"host": host, "key": key, "keyLocation": f"{base}/{key}.txt",
