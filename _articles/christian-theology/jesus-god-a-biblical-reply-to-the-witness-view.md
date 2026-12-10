@@ -1,15 +1,12 @@
 ---
-layout: post
 title: "Is Jesus God? A Biblical Reply to the Jehovah’s Witness View"
 date: 2026-12-10
 author: "Anthony William"
-lang: en
 excerpt: "Eight questions that decide whether Jesus is Almighty God or a created being, answered patiently from the text of Scripture."
 description: "A fair, detailed Bible-based reply to the Jehovah’s Witness teaching that Jesus is a created lesser god: eight questions on titles, John 1:1, worship, creation, Michael and the cross."
-categories: ["christian-theology"]
 tags: ["Is Jesus God", "Jehovah’s Witnesses", "Trinity", "Christology", "New Testament", "Apologetics"]
 ---
-## One question, two answers
+## Introduction
 
 Two people can sit at the same table, open the same Bible, and read the same page about Jesus of Nazareth. One closes the book and says, “He is the Son of God, but a creature, the first and greatest of all that Jehovah made.” The other closes it and says, “He is the Son of God, and for that very reason He is God.”
 
