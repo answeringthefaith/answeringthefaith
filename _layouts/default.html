@@ -71,11 +71,11 @@
   "headline": {{ page.title | jsonify }},
   "description": {{ meta_raw | jsonify }},
   "inLanguage": "en",
-  "author": { "@type": "Person", "@id": "{{ site.url }}/about/#person", "name": {{ page.author | default: site.author_full | jsonify }}, "url": "{{ '/about/' | absolute_url }}"{% if site.author_links.size > 0 %}, "sameAs": {{ site.author_links | jsonify }}{% endif %} },
+  "author": { "@type": "Person", "@id": "{{ '/about/' | absolute_url }}#person", "name": {{ page.author | default: site.author_full | jsonify }}, "url": "{{ '/about/' | absolute_url }}"{% if site.author_links.size > 0 %}, "sameAs": {{ site.author_links | jsonify }}{% endif %} },
   "datePublished": "{{ page.date | date_to_xmlschema }}",
   "dateModified": "{{ page.updated | default: page.date | date_to_xmlschema }}",
   "image": ["{{ og_img }}"],
-  "publisher": { "@type": "Organization", "name": {{ site.site_name | jsonify }}, "url": "{{ site.url }}/", "logo": { "@type": "ImageObject", "url": "{{ '/icon-512.png' | absolute_url }}", "width": 512, "height": 512 } },
+  "publisher": { "@type": "Organization", "name": {{ site.site_name | jsonify }}, "url": "{{ '/' | absolute_url }}", "logo": { "@type": "ImageObject", "url": "{{ '/icon-512.png' | absolute_url }}", "width": 512, "height": 512 } },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "{{ page.url | absolute_url }}" }
 }
 </script>
@@ -86,21 +86,21 @@
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "{{ site.url }}/#website",
+      "@id": "{{ '/' | absolute_url }}#website",
       "name": {{ site.site_name | jsonify }},
       "alternateName": ["Answering the Faith Blog", "AnsweringTheFaith"],
-      "url": "{{ site.url }}/",
+      "url": "{{ '/' | absolute_url }}",
       "description": {{ site.description | jsonify }},
       "inLanguage": "en",
-      "publisher": { "@id": "{{ site.url }}/#org" }
+      "publisher": { "@id": "{{ '/' | absolute_url }}#org" }
     },
     {
       "@type": "Organization",
-      "@id": "{{ site.url }}/#org",
+      "@id": "{{ '/' | absolute_url }}#org",
       "name": {{ site.site_name | jsonify }},
-      "url": "{{ site.url }}/",
+      "url": "{{ '/' | absolute_url }}",
       "logo": { "@type": "ImageObject", "url": "{{ '/icon-512.png' | absolute_url }}", "width": 512, "height": 512 },
-      "founder": { "@id": "{{ site.url }}/about/#person" }
+      "founder": { "@id": "{{ '/about/' | absolute_url }}#person" }
     }
   ]
 }
@@ -113,12 +113,12 @@
   "@type": "ProfilePage",
   "mainEntity": {
     "@type": "Person",
-    "@id": "{{ site.url }}/about/#person",
+    "@id": "{{ '/about/' | absolute_url }}#person",
     "name": {{ site.author_full | jsonify }},
     "url": "{{ '/about/' | absolute_url }}",
     "description": "Author of Answering the Faith; writes on Christian apologetics and biblical theology.",
     "knowsAbout": ["Christian apologetics", "Biblical theology", "Islamic apologetics", "Genesis"],
-    "worksFor": { "@type": "Organization", "name": "Answering the Faith", "url": "{{ site.url }}/" }{% if site.author_links.size > 0 %},
+    "worksFor": { "@type": "Organization", "name": "Answering the Faith", "url": "{{ '/' | absolute_url }}" }{% if site.author_links.size > 0 %},
     "sameAs": {{ site.author_links | jsonify }}{% endif %}
   }
 }
