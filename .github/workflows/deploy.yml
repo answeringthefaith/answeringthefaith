@@ -1,0 +1,152 @@
+name: Build and deploy
+
+# One workflow does everything: check articles -> build -> publish -> tell Bing/Yandex (IndexNow).
+# Needs: Settings > Pages > Build and deployment > Source = "GitHub Actions".
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      submit_all:
+        description: "Submit EVERY URL to IndexNow after deploying"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  INDEXNOW_KEY: 0dc4113be0e18076ab9a873acbb9cebc
+
+jobs:
+  check:
+    name: Check articles
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate article content and metadata
+        run: python3 scripts/check_content.py
+
+  build:
+    name: Build site
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Build
+        env:
+          JEKYLL_ENV: production
+        run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
+      - name: Check generated site structure and internal links
+        continue-on-error: true # Legacy content may contain old anchors; report without blocking a valid publish.
+        run: bundle exec htmlproofer ./_site --disable-external --ignore-urls "#"
+      - name: Run sitemap and metadata smoke tests
+        run: python3 scripts/check_site.py
+
+      - uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    name: Publish
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  indexnow:
+    name: Tell Bing/Yandex (IndexNow)
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Read the site domain from CNAME
+        run: echo "HOST=$(tr -d '[:space:]' < CNAME)" >> "$GITHUB_ENV"
+
+      - name: Work out which URLs changed
+        env:
+          BEFORE: ${{ github.event.before }}
+          EVENT: ${{ github.event_name }}
+          SUBMIT_ALL: ${{ inputs.submit_all }}
+        run: |
+          HOST_URL="https://$HOST"
+          : > urls.txt
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            if [ "$SUBMIT_ALL" = "true" ]; then
+              curl -fsS --retry 5 --retry-delay 10 "$HOST_URL/sitemap.xml" -o sitemap.xml
+              grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's/<[^>]*>//g' > urls.txt
+            fi
+          else
+            if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+              BEFORE="HEAD~1"
+            fi
+            git diff --name-only --diff-filter=AM "$BEFORE" HEAD > changed.txt || : > changed.txt
+            echo "Changed files:"; cat changed.txt
+            # _articles/genesis/my-post.md (or .html)  ->  https://host/articles/genesis/my-post/
+            grep -E '^_articles/.*\.(md|markdown|html)$' changed.txt \
+              | sed -E "s#^_articles/(.*)\.(md|markdown|html)\$#$HOST_URL/articles/\1/#" > urls.txt || true
+            if [ -s urls.txt ]; then
+              # listing pages change whenever an article is added or edited
+              echo "$HOST_URL/" >> urls.txt
+              echo "$HOST_URL/articles/" >> urls.txt
+              echo "$HOST_URL/tags/" >> urls.txt
+            fi
+            # edited standalone pages (about, contact, category index files ...)
+            grep -E '^(about|contact|disclaimer|tags|articles/.*)/index\.html$' changed.txt \
+              | sed -E "s#/index\.html\$#/#; s#^#$HOST_URL/#" >> urls.txt || true
+            sort -u urls.txt -o urls.txt
+          fi
+          echo "URLs to submit: $(wc -l < urls.txt)"; cat urls.txt
+
+      - name: Check key file is live
+        run: |
+          [ -s urls.txt ] || { echo "Nothing to submit"; exit 0; }
+          for i in 1 2 3 4 5 6 7 8; do
+            if [ "$(curl -fsS "https://$HOST/$INDEXNOW_KEY.txt" | tr -d '[:space:]')" = "$INDEXNOW_KEY" ]; then echo "Key file OK"; exit 0; fi
+            echo "Key not live yet, retrying in 15s"; sleep 15
+          done
+          echo "Key file never became reachable"; exit 1
+
+      - name: Submit URLs to IndexNow
+        run: |
+          [ -s urls.txt ] || { echo "Nothing to submit"; exit 0; }
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          HOST = os.environ["HOST"]
+          KEY = os.environ["INDEXNOW_KEY"]
+          urls = [u.strip() for u in open("urls.txt") if u.strip().startswith("https://" + HOST)]
+          body = json.dumps({
+              "host": HOST,
+              "key": KEY,
+              "keyLocation": f"https://{HOST}/{KEY}.txt",
+              "urlList": urls[:10000],
+          }).encode()
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=body,
+              headers={"Content-Type": "application/json; charset=utf-8"},
+          )
+          try:
+              with urllib.request.urlopen(req) as r:
+                  print("Submitted", len(urls), "URLs. HTTP status:", r.status)
+          except urllib.error.HTTPError as e:
+              print("IndexNow error:", e.code, e.read().decode())
+              raise
+          PY
