@@ -21,8 +21,7 @@ verse_ref: "1 Peter 3:15 (KJV)"
 
 # If the site lives at https://USER.github.io/REPO/ set baseurl: "/REPO". For USER.github.io leave it empty.
 baseurl: ""
-url: " https://answeringthefaith.github.io/answeringthefaith/"
-
+url: "https://answeringthefaith.blog"
 # ARTICLES live in the _articles folder (folders inside it = categories).
 # Their web address is built from the folder path with no .html and no #:
 #   _articles/islamic-dilemma/my-article.html  ->  /articles/islamic-dilemma/my-article/
