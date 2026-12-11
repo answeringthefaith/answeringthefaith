@@ -1,7 +1,7 @@
 ---
 layout: null
 sitemap: false
----
+--- 
 {%- include data.html -%}
 {%- assign newest = arts | first -%}
 <?xml version="1.0" encoding="UTF-8"?>
