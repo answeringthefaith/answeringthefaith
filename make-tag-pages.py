@@ -6,7 +6,7 @@ Run it again whenever you add an article with a NEW tag. Safe to run any time:
 it only touches files inside tags/<tag>/ whose layout is "tag".
 """
 import os, re, sys, glob, shutil
-
+ 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
 def slugify(s):                       # same result as Jekyll's slugify
