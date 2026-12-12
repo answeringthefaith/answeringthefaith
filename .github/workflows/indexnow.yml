@@ -1,0 +1,98 @@
+name: IndexNow
+
+# Runs by itself after every SUCCESSFUL "Build and deploy", and can also be run by hand.
+# It reads what you changed in the repo, turns it into page addresses, and sends them to IndexNow
+# (Bing, Yandex and other search engines). It never builds or deploys the site, so a failure here
+# can not affect your website.
+on:
+  workflow_run:
+    workflows: ["Build and deploy"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      submit_all:
+        description: "Send EVERY page in the sitemap (tick this for the first run)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  INDEXNOW_KEY: 1a6022320a42461aa4d08b80ff895571
+
+jobs:
+  indexnow:
+    name: Send pages to IndexNow
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Read the site domain from CNAME
+        run: echo "HOST=$(tr -d '[:space:]' < CNAME)" >> "$GITHUB_ENV"
+
+      - name: Work out which pages to send
+        env:
+          SUBMIT_ALL: ${{ inputs.submit_all }}
+        run: |
+          HOST_URL="https://$HOST"
+          : > urls.txt
+          if [ "$SUBMIT_ALL" = "true" ]; then
+            curl -fsS --retry 5 --retry-delay 10 "$HOST_URL/sitemap.xml" -o sitemap.xml
+            grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's/<[^>]*>//g' > urls.txt
+          else
+            git diff --name-only --diff-filter=AM HEAD~1 HEAD > changed.txt 2>/dev/null || : > changed.txt
+            echo "Changed files:"; cat changed.txt
+            # _articles/genesis/my-post.md  ->  https://host/articles/genesis/my-post/
+            grep -E '^_articles/.*\.(md|markdown|html)$' changed.txt \
+              | sed -E "s#^_articles/(.*)\.(md|markdown|html)\$#$HOST_URL/articles/\1/#" > urls.txt || true
+            if [ -s urls.txt ]; then
+              # these list pages change whenever an article is added or edited
+              printf '%s\n' "$HOST_URL/" "$HOST_URL/articles/" "$HOST_URL/tags/" >> urls.txt
+            fi
+            # edited standalone pages (about, contact, disclaimer, category index files)
+            grep -E '^(about|contact|disclaimer|articles/.*)/index\.html$' changed.txt \
+              | sed -E "s#/index\.html\$#/#; s#^#$HOST_URL/#" >> urls.txt || true
+            sort -u urls.txt -o urls.txt
+          fi
+          echo "Pages to send: $(wc -l < urls.txt)"; cat urls.txt
+
+      - name: Check the key file is live
+        run: |
+          [ -s urls.txt ] || { echo "Nothing to send."; exit 0; }
+          for i in 1 2 3 4 5 6 7 8; do
+            if [ "$(curl -fsS "https://$HOST/$INDEXNOW_KEY.txt" | tr -d '[:space:]')" = "$INDEXNOW_KEY" ]; then echo "Key file OK"; exit 0; fi
+            echo "Key file not reachable yet, retrying in 15s"; sleep 15
+          done
+          echo "ERROR: https://$HOST/$INDEXNOW_KEY.txt does not show the key."; exit 1
+
+      - name: Send to IndexNow
+        run: |
+          [ -s urls.txt ] || { echo "Nothing to send."; exit 0; }
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          HOST = os.environ["HOST"]
+          KEY = os.environ["INDEXNOW_KEY"]
+          urls = [u.strip() for u in open("urls.txt") if u.strip().startswith("https://" + HOST)]
+          body = json.dumps({
+              "host": HOST,
+              "key": KEY,
+              "keyLocation": f"https://{HOST}/{KEY}.txt",
+              "urlList": urls[:10000],
+          }).encode()
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=body,
+              headers={"Content-Type": "application/json; charset=utf-8"},
+          )
+          try:
+              with urllib.request.urlopen(req) as r:
+                  print("Sent", len(urls), "pages. HTTP status:", r.status, "(200 or 202 = accepted)")
+          except urllib.error.HTTPError as e:
+              print("IndexNow error:", e.code, e.read().decode())
+              raise
+          PY
