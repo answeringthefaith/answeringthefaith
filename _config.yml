@@ -37,6 +37,10 @@ defaults:
       type: "articles"
     values:
       layout: "article"
+  - scope:
+      path: "contact"
+    values:
+      layout: "default"
 
 # Publish an article even if its date is today/tomorrow (time zones can otherwise hide it).
 future: true
