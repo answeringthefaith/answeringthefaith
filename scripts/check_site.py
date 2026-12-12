@@ -85,7 +85,7 @@ for f in sorted(site.rglob("*.html")):
 if legacy:
     warnings.append(
         f"{len(legacy)} HTML file(s) are published but not in the sitemap (old/hand-made pages). "
-        "They are not checked. Consider deleting them from the repo:"
+       "They are not checked (normal for noindex tag pages and the HTML sitemap page):"
     )
     warnings += [f"    {p}" for p in legacy[:25]]
     if len(legacy) > 25:
