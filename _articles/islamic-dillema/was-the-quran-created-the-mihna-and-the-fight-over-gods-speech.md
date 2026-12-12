@@ -16,7 +16,7 @@ key_takeaways:
 
 ## Introduction
 
-I write this article as a Christian, and it is a Christian analysis of a Muslim doctrine. I will set out the Sunni teaching on the Quran in its own terms, using the early reports and the later schools, and I will give the Muslim replies where they exist. Then I will ask whether the doctrine holds together, and I will say plainly where the Christian confession about the Word of God differs from it. A reader is entitled to know the standpoint of the writer, and I would rather state mine than pretend to have none.
+Muslims always says that their Quran is an uncreated book of Allah, this brings many questions, how can the book be uncreated?. I will set out the Sunni teaching on the Quran in its own terms, using the early reports and the later schools, and I will give the Muslim replies where they exist. Then I will ask whether the doctrine holds together, and I will say plainly where the Christian confession about the Word of God differs from it. A reader is entitled to know the standpoint of the writer, and I would rather state mine than pretend to have none.
 
 The main source is *Kitab As-Sunnah*, compiled by ‘Abdullah, the son of Ahmad ibn Hanbal (d. 290 AH), in the English edition by Abu Hajar (Al-Aqeedah, 2022). I paraphrase the reports in my own words and do not quote them at length, so readers should check each point against their own copy before repeating it. Whether each report is historically sound is a separate question that Muslim scholars grade in their own way. What interests us here is what the book presents to its readers as the correct creed.
 
