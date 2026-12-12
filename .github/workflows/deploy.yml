@@ -9,7 +9,7 @@ on:
     inputs:
       submit_all:
         description: "Submit EVERY URL to IndexNow after deploying"
-        type: boolean
+        type: boolean 
         default: false
 
 permissions:
