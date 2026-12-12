@@ -83,6 +83,26 @@ for slug, names in spell.items():
     if slug and len(names) > 1:
         warns.append('tags %s give the same address /tags/%s/ - use one spelling' % (sorted(names), slug))
 
+# --- Front matter on pages: a colon followed by a space inside an unquoted value breaks the YAML.
+# Jekyll then silently drops ALL the page's settings (layout, title...), so catch it here.
+def _bad_yaml(path):
+    t = open(path, encoding='utf-8', errors='replace').read()
+    m = re.match(r'\A---\s*\n(.*?)\n---\s*(\n|$)', t, re.S)
+    if not m:
+        return []
+    out = []
+    for line in m.group(1).split('\n'):
+        mm = re.match(r'^([A-Za-z_][\w-]*):\s+([^"\'\[{|>&*!#\s].*)$', line)
+        if mm and re.search(r':(\s|$)', mm.group(2)):
+            out.append('%s: "%s:" value contains ": " - wrap the whole value in double quotes' % (os.path.relpath(path, ROOT), mm.group(1)))
+    return out
+
+_pages = [f for ext in ('html', 'md') for f in glob.glob(os.path.join(ROOT, '**', '*.' + ext), recursive=True)
+          if '_site' not in f and '/_templates/' not in f and '/node_modules/' not in f and '/vendor/' not in f
+          and not os.path.basename(f) in ('README.md', 'HOW-TO-POST-ARTICLES.md')]
+for _f in sorted(_pages):
+    errors.extend(_bad_yaml(_f))
+
 for w in warns:
     print('WARNING:', w)
 for e in errors:
