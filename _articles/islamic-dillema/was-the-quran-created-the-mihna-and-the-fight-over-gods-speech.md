@@ -50,7 +50,7 @@ key_takeaways:
   <li><strong>The Lafziyyah:</strong> those who say that their pronunciation (<em>lafz</em>) of the Quran is created.</li>
 </ul>
 
-<p>So there were at least four positions, and the reports condemn every one except the strictest. Today the uncreated view is the mainstream Sunni position, while many Shia, Zaydi and Ibadi theologians have historically defended createdness. <a href="https://en.wikipedia.org/wiki/Quranic_createdness">Wikipedia’s article on Quranic createdness</a> gives a fair overview, and the <a href="https://academic.oup.com/reference/62361/reference-article-abstract/554577879">Oxford Bibliographies entry on the Mihna</a> guides readers to the scholarship.</p>
+<p>So there were at least four positions, and the reports condemn every one except the strictest. Today the uncreated view is the mainstream Sunni position, while many Shia, Zaydi and Ibadi theologians have historically defended createdness. The Twelver Shia jurist Ayatullah al-Khu‘i, in his <em>Prolegomena to the Qur’an</em>, treats the whole question as an extraneous matter with no connection to the doctrine of Islam itself (<a href="https://al-islam.org/bn/node/41972">English text at Al-Islam.org</a>). The <a href="https://academic.oup.com/reference/62361/reference-article-abstract/554577879">Oxford Bibliographies entry on the Mihna</a> guides readers to the scholarship, and Christopher Melchert’s article on Ahmad ibn Hanbal and the Quran in the <em>Journal of Qur’anic Studies</em> shows how Ahmad’s own position is reconstructed from the sources.</p>
 
 <p>Why did the caliph act? Historians still disagree. Some point to al-Ma’mun’s Mu‘tazilite advisers, some to his sympathy for Shia views, and most modern scholars to a wish to claim the right to define orthodoxy for himself. John Nawas’s survey of these theories in the <em>International Journal of Middle East Studies</em> stresses how little the early sources say about his motive. The test was also aimed at judges and scholars, not at the general public.</p>
 
@@ -92,7 +92,9 @@ key_takeaways:
 
 <p>In no. 172 a man argues that the Quran must be uncreated because people say, when praying for a sick person, “I seek refuge with God for you” and also “with the Quran for you.” One can only seek refuge with a Creator, he reasons, never with a creature.</p>
 
-<p>Sunni defenders support the idea with a saying in which the Prophet seeks refuge in the “perfect words of God from the evil of what He created,” recorded in <em>Sahih Muslim</em>. The weakness is that the saying speaks of God’s “words” in the plural, which most Muslims do not take to mean the Quran as a book, and the whole argument assumes that seeking refuge is allowed only with a Creator. A devotional habit is being used to decide a point about the divine nature.</p>
+<p>Sunni defenders support the idea with a saying in which the Prophet teaches believers to seek refuge in the “perfect words of Allah” from the evil of what He created (<a href="https://sunnah.com/muslim:2708a">Sahih Muslim 2708a on Sunnah.com</a>). Scholars explain the phrase in more than one way. Al-Nawawi is reported to have taken “Allah’s words” to mean the Quran (see this <a href="https://islamweb.net/amp/en/fatwa/92301">IslamWeb fatwa</a>). Other commentators take it to mean the names of Allah or His speech in general, as the <a href="https://muftiwp.gov.my/en/artikel/irsyad-al-hadith/4125-irsyad-al-hadith-dua-against-contagious-disease-series-2">Mufti of the Federal Territory of Malaysia’s hadith note</a> records. The Hadith Encyclopedia concludes that it is permitted to seek refuge with Allah’s speech because it is one of His attributes, unlike seeking refuge with any created being (<a href="https://hadeethenc.com/en/browse/hadith/5932">hadeethenc.com</a>). That gives the argument real support in Sunni teaching.</p>
+
+<p>The difficulty is that the hadith never says “created” or “uncreated.” The argument works only if one has already decided that seeking refuge is allowed with an attribute of God and with nothing that He made, and that “words” here means the Quran as a book. A devotional habit is being used to settle a point about the divine nature.</p>
 
 <h4>5. “It is neither God nor other than God”</h4>
 
@@ -161,6 +163,8 @@ key_takeaways:
 
 <p>The mainstream later view separates two things. Inner speech (<em>kalam nafsi</em>) is eternal, while the letters, voice and ink (<em>kalam lafzi</em>) are created though they point to it. That is close to what the man in Ahmad’s question said when he affirmed the Quran as God’s uncreated word and his own recitation as created. Ahmad called him an innovator.</p>
 
+<p>The wider Sunni tradition also contains the opposite wording. The creed <em>al-Fiqh al-Akbar</em>, attributed to Abu Hanifa (historians debate its exact authorship and date), says that people’s uttering and recitation of the Quran are created while the Quran itself is uncreated (<a href="https://ia800207.us.archive.org/32/items/Al-fiqhAl-akbareng.-AbuHanifah.pdf/Al-fiqhAl-akbar.pdf">English text on the Internet Archive</a>). Al-Tahawi’s widely used creed (d. 321/933) says that the Quran is God’s word, that it came from Him without saying how, and that it is not like human speech (<a href="https://thewiseword.co.uk/?p=2408">text based on Hamza Yusuf’s translation</a>). Later commentaries on his creed, such as that of Ibn Abi al-‘Izz al-Hanafi, take up the question of recitation, and readers should check how each one handles it. So at least one early Hanafi creed already says what the man in Ahmad’s question said.</p>
+
 <p>The later view was therefore condemned by the very scholar whom Sunnis follow, and a Muslim today cannot appeal to Ahmad and also say that the recitation is created without contradicting him. Some later Hanbalis went the other way and held that the letters and sound of the Quran are themselves God’s eternal speech. The compilers of this book, who are Athari in outlook, treat the <em>kalam nafsi</em> solution as a deviation, while the Ash‘ari and Maturidi schools, which cover a very large share of Sunnis, treat the Athari wording as a risk of making created letters eternal. Each side can quote Ahmad against the other.</p>
 
 <h3>7. How Sunni Muslims Respond</h3>
@@ -173,6 +177,9 @@ key_takeaways:
   <li><strong>Uncreated speech is an attribute.</strong> The Quran is God’s speech, speech is an attribute of the speaker, and an attribute of God cannot be created, so no second god results.</li>
   <li><strong>The later distinction resolves the problem.</strong> Later scholars separated the speech itself from its recitation, so that the printed Quran and the reciter’s voice are created while the speech is not.</li>
   <li><strong>Ahmad’s warning was about ambiguity.</strong> The word <em>lafz</em> can mean the recited Quran or the reciter’s own voice, so Ahmad refused a loose phrase and did not deny that human sounds are created.</li>
+  <li><strong>Contemporary Athari fatwas draw the same line as al-Bukhari.</strong> Islam Q&amp;A distinguishes the Quran’s letters and meanings, which it calls uncreated, from the reciter’s hand, ink, paper, tongue and voice, which it calls created. It cites Ibn Taymiyya, al-Bukhari’s <em>Khalq Af‘al al-‘Ibad</em> and the Saudi Standing Committee (<a href="https://islamqa.info/en/answers/227441/the-quran-is-the-word-of-allah-may-he-be-exalted-and-is-not-created">fatwa 227441</a>). That is the very distinction the reports above treat as the language of the Jahmiyyah.</li>
+  <li><strong>Contemporary Hanafi answers use the two senses of “Quran.”</strong> Darul Ifta Deoband (<a href="https://islamqa.org/hanafi/darulifta-deoband/26066/is-the-quran-created-or-uncreated-speech-of-allah/">fatwa 915/818</a>) and SeekersGuidance (<a href="https://seekersguidance.org/uncategorized/the-quran-as-the-uncreated-speech-of-allah/">answer by Ustadh Mohammed Tayssir Safi</a>) explain that “Quran” can mean God’s attribute of speech, which is uncreated, or the written and recited text, which is created. SeekersGuidance cites the creed of al-Nasafi and al-Taftazani’s commentary on it.</li>
+  <li><strong>The word “eternal” is itself debated.</strong> Islam Q&amp;A (<a href="https://islamqa.info/en/answers/100585">answer 100585</a>) says that calling the Quran eternal is acceptable only if it means that God’s speech is uncreated and comes by His will, and that it is safer to use the wording of the early generations. It quotes Ibn Taymiyya that the early generations called the Quran God’s revealed, uncreated word and did not call it eternal. This is a direct disagreement with the Ash‘ari view described above.</li>
 </ul>
 
 <p>These are serious answers, and each leaves a question open. If the language was only a product of the crisis, why is it preserved in a book of creed as the model of correct belief?</p>
@@ -210,11 +217,15 @@ key_takeaways:
 <ul>
   <li>‘Abdullah ibn Ahmad ibn Hanbal, <em>Kitab As-Sunnah</em>, trans. Abu Hajar (Al-Aqeedah, 2022). The reports discussed here come from the chapters on the saying of the scholars about the Quran, on the one who says his pronunciation is created, on Jahm and Bishr al-Marisi, and on those who deny that God speaks. Verify report numbers and page numbers against your own copy.</li>
   <li>Ahmad ibn Hanbal, <em>al-Radd ‘ala al-Zanadiqa wa’l-Jahmiyya</em> (“Refutation of the Heretics and the Jahmiyya”).</li>
-  <li>Al-Bukhari, <em>Khalq Af‘al al-‘Ibad</em>, his treatise written in the aftermath of the <em>lafz</em> controversy.</li>
+  <li>Al-Bukhari, <em>Khalq Af‘al al-‘Ibad</em> (“The Creation of the Actions of the Servants”), written in the aftermath of the <em>lafz</em> controversy. Islam Q&amp;A quotes from it in <a href="https://islamqa.info/en/answers/227441/the-quran-is-the-word-of-allah-may-he-be-exalted-and-is-not-created">fatwa 227441</a>.</li>
+  <li><a href="https://sunnah.com/muslim:2708a">Sahih Muslim 2708a</a> (“I seek refuge in the perfect words of Allah…”), on Sunnah.com.</li>
+  <li>Al-Tahawi, <em>al-‘Aqida al-Tahawiyya</em>. English: <em>The Creed of Imam al-Tahawi</em>, trans. Hamza Yusuf (Zaytuna Institute); <em>al-‘Aqida al-Tahawiyya: Arabic Text with English Translation and Commentary</em>, trans. Fahim Hoosen (Azhar Academy, 2015); and an <a href="https://thewiseword.co.uk/?p=2408">online text based on Hamza Yusuf’s translation</a>.</li>
+  <li>Ibn Abi al-‘Izz al-Hanafi, <em>Sharh al-‘Aqida al-Tahawiyya</em> (English: <em>Commentary on the Creed of At-Tahawi</em>, trans. Muhammad ‘Abdul-Haq Ansari), the classic commentary on al-Tahawi.</li>
+  <li><em>Al-Fiqh al-Akbar</em>, attributed to Abu Hanifa, with <a href="https://ia800207.us.archive.org/32/items/Al-fiqhAl-akbareng.-AbuHanifah.pdf/Al-fiqhAl-akbar.pdf">an English text on the Internet Archive</a>. Its authorship and date are debated, so cite it as “attributed to.”</li>
+  <li>Al-Nasafi, <em>‘Aqa’id al-Nasafi</em>, with al-Taftazani’s commentary <em>Sharh al-‘Aqa’id</em>, the standard Maturidi-Ash‘ari textbook, as cited by <a href="https://seekersguidance.org/uncategorized/the-quran-as-the-uncreated-speech-of-allah/">SeekersGuidance</a>.</li>
+  <li>Ibn Taymiyya, <em>Majmu‘ al-Fatawa</em> (12/53 and 12/98) and <em>al-‘Aqida al-Wasitiyya</em>; Ibn Qudama, <em>Lum‘at al-I‘tiqad</em>. These are quoted in the Islam Q&amp;A answers listed below.</li>
   <li>Al-Tabari, <em>The History of al-Tabari, Volume 32: The Reunification of the ‘Abbasid Caliphate</em>, trans. C. E. Bosworth (Albany: SUNY Press, 1987), for the narrative of the test.</li>
-  <li>Al-Ash‘ari, <em>Maqalat al-Islamiyyin</em>, a classical survey of the competing positions.</li>
-  <li>Ibn Qudama, <em>Lum‘at al-I‘tiqad</em>, and Ibn Taymiyya, <em>al-‘Aqida al-Wasitiyya</em>, for later statements of the Athari view.</li>
-  <li>Al-Maturidi, <em>Kitab al-Tawhid</em>, and al-Ghazali, <em>al-Iqtisad fi’l-I‘tiqad</em>, for the Maturidi and Ash‘ari accounts of inner speech.</li>
+  <li>Al-Ash‘ari, <em>Maqalat al-Islamiyyin</em>; al-Maturidi, <em>Kitab al-Tawhid</em>; and al-Ghazali, <em>al-Iqtisad fi’l-I‘tiqad</em>, for the early Ash‘ari and Maturidi accounts of inner speech.</li>
 </ul>
 
 <h3>Qur’anic Verses Discussed</h3>
@@ -226,13 +237,26 @@ key_takeaways:
   <li><a href="https://quran.com/28/30">Qur’an 28:30</a>, “Verily I am Allah”</li>
 </ul>
 
+<h3>Contemporary Islamic Sources (Sunni and Shia)</h3>
+
+<ul>
+  <li><a href="https://islamqa.info/en/answers/227441/the-quran-is-the-word-of-allah-may-he-be-exalted-and-is-not-created">Islam Q&amp;A, fatwa 227441: “The Quran is the word of Allah and is not created”</a>: the Athari position, distinguishing the Quran from the reciter’s voice, with quotations from Ibn Taymiyya, al-Bukhari and the Saudi Standing Committee (<em>Fatawa al-Lajna al-Da’ima</em>, 3/21).</li>
+  <li><a href="https://islamqa.info/en/answers/100585">Islam Q&amp;A, fatwa 100585: “Ruling on describing the Quran as the eternal word of Allah”</a>: on the wording “eternal,” with quotations from al-Tahawi, Ibn Qudama, al-Lalaka’i and Ibn Taymiyya.</li>
+  <li><a href="https://islamqa.org/hanafi/darulifta-deoband/26066/is-the-quran-created-or-uncreated-speech-of-allah/">Darul Ifta Deoband, fatwa 915/818</a>: the Hanafi answer, separating the eternal attribute from the written and recited words.</li>
+  <li><a href="https://seekersguidance.org/uncategorized/the-quran-as-the-uncreated-speech-of-allah/">SeekersGuidance: “The Qur’an as the Uncreated Speech of Allah”</a>, answered by Ustadh Mohammed Tayssir Safi.</li>
+  <li><a href="https://islamweb.net/amp/en/fatwa/92301">IslamWeb, fatwa 92301</a>, on the meaning of “Allah’s perfect words,” and the <a href="https://muftiwp.gov.my/en/artikel/irsyad-al-hadith/4125-irsyad-al-hadith-dua-against-contagious-disease-series-2">Malaysian Federal Territory Mufti’s hadith note</a> on the same phrase.</li>
+  <li><a href="https://hadeethenc.com/en/browse/hadith/5932">Hadith Encyclopedia (hadeethenc.com)</a>, on seeking refuge with Allah’s speech.</li>
+  <li>Abu al-Qasim al-Khu‘i, <em>The Prolegomena to the Qur’an</em>, trans. Abdulaziz Sachedina (Oxford University Press), chapter 13, “The Qur’an: Created or Eternal with God?”, <a href="https://al-islam.org/bn/node/41972">online at Al-Islam.org</a>: a Twelver Shia view.</li>
+</ul>
+
 <h3>Background on the Dispute and the Mihna</h3>
 
 <ul>
   <li><a href="https://academic.oup.com/reference/62361/reference-article-abstract/554577879">“Mihna,” Oxford Bibliographies in Islamic Studies</a>: a scholarly overview, including a note on the chronology of the test.</li>
-  <li><a href="https://en.wikipedia.org/wiki/Mihna">Mihna (Wikipedia)</a> and <a href="https://en.wikipedia.org/wiki/Quranic_createdness">Quranic createdness (Wikipedia)</a>: overviews of the doctrine, the Sunni and Shia positions, and the explanations offered for al-Ma’mun’s motives.</li>
   <li>John A. Nawas, “A Reexamination of Three Current Explanations for al-Ma’mun’s Introduction of the Mihna,” <em>International Journal of Middle East Studies</em> 26.4 (1994): 615–629. <a href="https://doi.org/10.1017/s0020743800061134">DOI link</a>.</li>
   <li>Walter M. Patton, <em>Ahmed ibn Hanbal and the Mihna</em> (Leiden: Brill, 1897), available through <a href="https://www.jstor.org/stable/j.ctt1ws7x3c.2">JSTOR</a>.</li>
+  <li>Christopher Melchert, “Ahmad ibn Ḥanbal and the Qur’an,” <em>Journal of Qur’anic Studies</em> 6.2 (2004), published by Edinburgh University Press.</li>
+  <li>“Miḥna,” in <em>The Encyclopaedia of Islam</em>, Second Edition, vol. 7 (Leiden: Brill), the standard reference article.</li>
   <li>Michael Cooperson, <em>Al-Ma’mun</em> (Oxford: Oneworld, 2005), and Christopher Melchert, <em>Ahmad ibn Hanbal</em> (Oxford: Oneworld, 2006).</li>
   <li>Nimrod Hurvitz, <em>The Formation of Hanbalism: Piety into Power</em> (London: RoutledgeCurzon, 2002).</li>
 </ul>
@@ -242,5 +266,5 @@ key_takeaways:
 <ul>
   <li>Josef van Ess, <em>Theology and Society in the Second and Third Centuries of the Hijra</em> (Leiden: Brill; English translation 2017–2020), for the wider theological setting.</li>
   <li>Harry A. Wolfson, <em>The Philosophy of the Kalam</em> (Cambridge, MA: Harvard University Press, 1976), which argues for Christian influence on the debate.</li>
-  <li>Wilferd Madelung, “The Origins of the Controversy Concerning the Creation of the Koran,” in <em>Orientalia Hispanica</em>, vol. 1 (Leiden: Brill, 1974), which looks for roots inside early Islamic thought.</li>
+  <li>Wilferd Madelung, “The Origins of the Controversy Concerning the Creation of the Koran,” in <em>Orientalia Hispanica</em>, vol. 1 (Leiden: Brill, 1974), reprinted in his <em>Religious Schools and Sects in Medieval Islam</em> (London: Variorum, 1985). It looks for roots inside early Islamic thought.</li>
 </ul>
