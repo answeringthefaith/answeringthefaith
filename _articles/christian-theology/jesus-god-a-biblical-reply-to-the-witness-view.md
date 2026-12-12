@@ -7,7 +7,7 @@ description: "A fair, detailed Bible-based reply to the Jehovah’s Witness teac
 tags: ["Is Jesus God", "Jehovah’s Witnesses", "Trinity", "Christology", "New Testament", "Apologetics"]
 ---
 ## Introduction
-
+ 
 Two people can sit at the same table, open the same Bible, and read the same page about Jesus of Nazareth. One closes the book and says, “He is the Son of God, but a creature, the first and greatest of all that Jehovah made.” The other closes it and says, “He is the Son of God, and for that very reason He is God.”
 
 That is the heart of the disagreement between Jehovah’s Witnesses and historic Christianity. It is not a small matter of wording. What we believe about Jesus decides whom we worship, what we think happened on the cross, and whether the One who rose from the grave is the Creator of the world or a creature within it.
