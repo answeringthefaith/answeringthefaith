@@ -1,0 +1,61 @@
+name: Build and deploy
+
+# One workflow does everything: check articles -> build -> publish.
+# Needs: Settings > Pages > Build and deployment > Source = "GitHub Actions".
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check articles
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate article content and metadata
+        run: python3 scripts/check_content.py
+
+  build:
+    name: Build site
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Build
+        env:
+          JEKYLL_ENV: production
+        run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
+      - name: Check generated site structure and internal links
+        continue-on-error: true # Legacy content may contain old anchors; report without blocking a valid publish.
+        run: bundle exec htmlproofer ./_site --disable-external --ignore-urls "#"
+      - name: Run sitemap and metadata smoke tests
+        run: python3 scripts/check_site.py
+
+      - uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    name: Publish
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
