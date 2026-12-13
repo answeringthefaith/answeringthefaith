@@ -14,12 +14,12 @@ author_full: "Anthony William"
 author_links: []
 # Tag pages with fewer articles than this are kept out of Google (noindex) and out of the sitemap.
 tag_min_articles: 2
-# Newsletter (SendRSS). The widget id and the hosted sign-up page.
 newsletter_widget: "cmxlgvkgy0001vfcvqz8tmc2t"
 newsletter_url: "https://sendrss.com/subscribe/cmxlgvkgy0001vfcvqz8tmc2t"
 newsletter_title: "Subscribe to Answering the Faith"
 newsletter_text: "Join the newsletter to receive the latest updates in your inbox."
 newsletter_note: "Free. No spam. Unsubscribe anytime."
+newsletter_button: "Subscribe"
 whatsapp: "255703338311"
 email: anthonywilliam8311@gmail.com
 verse_text: "Be ready always to give an answer to every man that asketh you a reason of the hope that is in you with meekness and fear."
