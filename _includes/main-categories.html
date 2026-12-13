@@ -3,6 +3,7 @@
   Each box lists its sub-categories first, then articles that sit directly in the category.
 {%- endcomment -%}
 <section id="main-categories">
+  {% include newsletter.html place="side" %}
   <div class="maincats">
   {%- for c in allcats -%}
   {%- assign mc_pp = c.path | split: "/" -%}
