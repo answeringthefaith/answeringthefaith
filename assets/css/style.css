@@ -582,6 +582,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .nl-form button:hover{background:#a3233a;border-color:#a3233a;transform:translateY(-1px)}
 .nl-form button:focus-visible{outline:2px solid #d9ab4f;outline-offset:2px}
 .nl-note{margin:12px 0 0;font-size:.78rem;line-height:1.4;color:#a3a9b6}
+.nl-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important}
+.nl-form button:disabled{opacity:.65;cursor:default;transform:none}
+.nl-msg{display:none;margin:12px 0 0;padding:10px 12px;border-radius:10px;font-size:.88rem;line-height:1.45}
+.nl-msg.show{display:block}
+.nl-msg.ok{background:rgba(127,214,163,.12);border:1px solid rgba(127,214,163,.35);color:#9fe3bb}
+.nl-msg.err{background:rgba(255,143,155,.1);border:1px solid rgba(255,143,155,.35);color:#ffb3bb}
+.nl-card.done .nl-form,.nl-card.done .nl-note{display:none}
+.nl-link{color:#d9ab4f;text-decoration:underline;text-underline-offset:3px}
 .nl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sf-newsletter .nl-card{max-width:360px}
 @media (max-width:720px){.nl-card{padding:22px 18px 18px;border-radius:14px}.nl-title{font-size:1.5rem}}
