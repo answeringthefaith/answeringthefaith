@@ -566,11 +566,26 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .author-card a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:720px){.takeaways,.author-card{padding:14px 16px;border-radius:12px}}
 @media print{.takeaways,.author-card{background:none;border-color:#999;break-inside:avoid}}
-
-/* Newsletter (SendRSS): sidebar card and footer column (redesign) */
-.nl-kicker{margin:0 0 6px;font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-.nl-note{display:flex;align-items:center;gap:7px;margin:14px 0 0;font-size:.78rem;line-height:1.4;color:var(--muted)}
-.nl-note svg{width:14px;height:14px;flex:none;color:var(--gold)}
+/* Newsletter card (own design) */
+.nl-mc{margin:0 0 32px}
+.nl-card{position:relative;overflow:hidden;padding:26px 22px 20px;border:1px solid #2c2f35;border-radius:18px;background:linear-gradient(165deg,#22252b 0%,#17181c 100%);color:#fff;box-shadow:0 10px 30px rgba(20,12,8,.25)}
+.nl-card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#d9ab4f,#a3233a)}
+.nl-kicker{margin:0 0 8px;font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#d9ab4f}
+.nl-title{margin:0 0 10px;font-family:var(--serif);font-size:1.7rem;font-weight:700;line-height:1.15;letter-spacing:.1px;text-transform:none;color:#fff}
+.nl-text{margin:0 0 18px;font-size:.93rem;line-height:1.55;color:#c9ced8}
+.nl-form{display:flex;flex-direction:column;gap:10px;margin:0}
+.nl-form input[type="email"]{width:100%;padding:14px 16px;border:1px solid #33373f;border-radius:10px;background:#111215;color:#f1f2f5;font:inherit;font-size:.95rem;transition:border-color .2s,box-shadow .2s}
+.nl-form input::placeholder{color:#8d929b}
+.nl-form input[type="email"]:focus{outline:0;border-color:#d9ab4f;box-shadow:0 0 0 3px rgba(217,171,79,.18)}
+.nl-form button{width:100%;padding:14px 20px;border:1px solid #8a1c2b;border-radius:10px;background:#8a1c2b;color:#fff;font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.nl-form button:hover{background:#a3233a;border-color:#a3233a;transform:translateY(-1px)}
+.nl-form button:focus-visible{outline:2px solid #d9ab4f;outline-offset:2px}
+.nl-note{margin:12px 0 0;font-size:.78rem;line-height:1.4;color:#a3a9b6}
+.nl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sf-newsletter .nl-card{max-width:360px}
+@media (max-width:720px){.nl-card{padding:22px 18px 18px;border-radius:14px}.nl-title{font-size:1.5rem}}
+@media (prefers-reduced-motion:reduce){.nl-form button,.nl-form input{transition:none}.nl-form button:hover{transform:none}}
+@media print{.nl-mc,.sf-newsletter{display:none!important}}
 
 /* Sidebar card */
 .nl-mc{margin:0 0 32px}
