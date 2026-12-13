@@ -1,42 +1,22 @@
 {%- comment -%}
-  Newsletter sign-up (SendRSS). Text and widget id come from _config.yml:
-  newsletter_title, newsletter_text, newsletter_note (optional), newsletter_widget, newsletter_url.
-  place="side"   -> card for the top of the right sidebar (loads the SendRSS widget)
-  place="footer" -> footer column (loads the SendRSS widget too)
-  If two widgets on one page ever misbehave, replace the footer <script> line
-  with: <a class="nl-btn" href="{{ site.newsletter_url }}" target="_blank" rel="noopener">Subscribe</a>
+  Own newsletter card (no SendRSS widget script). Text comes from _config.yml:
+  newsletter_title, newsletter_text, newsletter_note, newsletter_button, newsletter_url.
+  place="side"   -> top of the right sidebar
+  place="footer" -> footer column
+  The form opens your hosted SendRSS sign-up page (newsletter_url) with the email attached.
 {%- endcomment -%}
+{%- assign nl_btn = site.newsletter_button | default: "Subscribe" -%}
 {%- assign nl_note = site.newsletter_note | default: "Free. No spam. Unsubscribe anytime." -%}
-{%- if include.place == "footer" -%}
-<section class="sf-col sf-newsletter" aria-labelledby="nl-foot-title">
-  <p class="nl-kicker">Newsletter</p>
-  <h3 id="nl-foot-title">{{ site.newsletter_title }}</h3>
-  <p class="nl-foot-text">{{ site.newsletter_text }}</p>
-  <div class="nl-panel">
-    <div class="nl-form">
-      <script src="https://sendrss.com/api/v1/widget.js" data-widget="{{ site.newsletter_widget }}" async></script>
-      <noscript><a class="nl-btn" href="{{ site.newsletter_url }}" target="_blank" rel="noopener">Subscribe</a></noscript>
-    </div>
-  </div>
-  <p class="nl-note">{{ nl_note }}</p>
-</section>
-{%- else -%}
-<aside class="nl-mc" aria-labelledby="nl-title">
+{%- if include.place == "footer" -%}<section class="sf-col sf-newsletter" aria-labelledby="nl-foot-title">{%- else -%}<aside class="nl-mc" aria-labelledby="nl-title">{%- endif -%}
   <div class="nl-card">
-    <span class="nl-ico" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
-    </span>
     <p class="nl-kicker">Newsletter</p>
-    <h3 class="nl-title" id="nl-title">{{ site.newsletter_title }}</h3>
+    <h3 class="nl-title" id="{% if include.place == 'footer' %}nl-foot-title{% else %}nl-title{% endif %}">{{ site.newsletter_title }}</h3>
     <p class="nl-text">{{ site.newsletter_text }}</p>
-    <div class="nl-form">
-      <script src="https://sendrss.com/api/v1/widget.js" data-widget="{{ site.newsletter_widget }}" async></script>
-      <noscript><a class="nl-btn" href="{{ site.newsletter_url }}" target="_blank" rel="noopener">Subscribe</a></noscript>
-    </div>
-    <p class="nl-note">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-      {{ nl_note }}
-    </p>
+    <form class="nl-form" action="{{ site.newsletter_url }}" method="get" target="_blank" rel="noopener">
+      <label class="nl-sr" for="nl-email-{{ include.place }}">Email address</label>
+      <input id="nl-email-{{ include.place }}" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+      <button type="submit">{{ nl_btn }}</button>
+    </form>
+    <p class="nl-note">{{ nl_note }}</p>
   </div>
-</aside>
-{%- endif -%}
+{%- if include.place == "footer" -%}</section>{%- else -%}</aside>{%- endif -%}
