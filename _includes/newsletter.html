@@ -1,57 +1,86 @@
 {%- comment -%}
-  Own newsletter card. Subscribes in place through the SendRSS API (no redirect, no widget script).
-  Settings come from _config.yml: newsletter_widget, newsletter_title, newsletter_text,
-  newsletter_note, newsletter_button, newsletter_url (only used if JavaScript is off).
-  place="side"   -> top of the right sidebar
-  place="footer" -> footer column
+  Newsletter card (Mailrelay). Settings are in _config.yml (newsletter_*).
+  place="side"   -> card at the top of the right sidebar
+  place="footer" -> card in the footer; also loads the reCAPTCHA script and the small
+                    submit script ONCE per page (the footer comes after the sidebar).
+  The form posts to Mailrelay in a hidden frame, so the visitor stays on the page.
 {%- endcomment -%}
-{%- assign nl_btn = site.newsletter_button | default: "Subscribe" -%}
-{%- assign nl_note = site.newsletter_note | default: "Free. No spam. Unsubscribe anytime." -%}
-{%- if include.place == "footer" -%}<section class="sf-col sf-newsletter" aria-labelledby="nl-foot-title">{%- else -%}<aside class="nl-mc" aria-labelledby="nl-title">{%- endif -%}
-  <div class="nl-card">
-    <p class="nl-kicker">Newsletter</p>
-    <h3 class="nl-title" id="{% if include.place == 'footer' %}nl-foot-title{% else %}nl-title{% endif %}">{{ site.newsletter_title }}</h3>
-    <p class="nl-text">{{ site.newsletter_text }}</p>
-    <form class="nl-form" data-widget="{{ site.newsletter_widget }}" novalidate>
-      <label class="nl-sr" for="nl-email-{{ include.place }}">Email address</label>
-      <input id="nl-email-{{ include.place }}" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
-      <input class="nl-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button type="submit" data-label="{{ nl_btn }}">{{ nl_btn }}</button>
-    </form>
-    <p class="nl-msg" role="status" aria-live="polite"></p>
-    <p class="nl-note">{{ nl_note }}</p>
-    <noscript><p class="nl-note"><a class="nl-link" href="{{ site.newsletter_url }}" target="_blank" rel="noopener">Subscribe on the sign-up page</a></p></noscript>
-  </div>
-{%- if include.place == "footer" -%}</section>{%- else -%}</aside>{%- endif -%}
+{%- capture nl_card -%}
+<div class="nl-card">
+  <p class="nl-label">{{ site.newsletter_label }}</p>
+  <h3 class="nl-title" id="nl-title-{{ include.place }}">{{ site.newsletter_title }}</h3>
+  <p class="nl-text">{{ site.newsletter_text }}</p>
+  <form class="nl-form" action="{{ site.newsletter_form }}" accept-charset="UTF-8" method="post" aria-labelledby="nl-title-{{ include.place }}">
+    <input type="text" name="anotheremail" tabindex="-1" autocomplete="new-password" aria-hidden="true" style="position:absolute;left:-5000px" />
+    <input type="hidden" name="subscriber[group_ids][]" value="" />
+    <input type="hidden" name="subscriber[group_ids][]" value="{{ site.newsletter_group }}" />
+    <label class="nl-sr" for="nl-email-{{ include.place }}">Your email address</label>
+    <input class="nl-input" type="email" name="subscriber[email]" id="nl-email-{{ include.place }}" placeholder="Your email address" autocomplete="email" required />
+    <div class="nl-captcha"><div class="g-recaptcha" data-sitekey="{{ site.newsletter_sitekey }}" data-theme="dark"></div></div>
+    <button class="nl-btn" type="submit">Subscribe</button>
+    <p class="nl-error" role="alert" hidden></p>
+  </form>
+  <p class="nl-success" role="status" hidden>{{ site.newsletter_success }}</p>
+  <p class="nl-note">{{ site.newsletter_note }}</p>
+  <noscript><p class="nl-note"><a href="{{ site.newsletter_form }}" target="_blank" rel="noopener">Open the sign-up form</a> (JavaScript is needed for the box above).</p></noscript>
+</div>
+{%- endcapture -%}
+{%- if include.place == "footer" -%}
+<section class="sf-col sf-newsletter" aria-label="{{ site.newsletter_title }}">
+  {{ nl_card }}
+</section>
+<script src="https://www.recaptcha.net/recaptcha/enterprise.js" async defer></script>
 <script>
-(function(){
-  if(window.__nlReady)return; window.__nlReady=1;
-  var API="https://sendrss.com/api/v1/subscribe";
-  var RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  document.addEventListener("submit",function(e){
-    var f=e.target;
-    if(!f||!f.classList||!f.classList.contains("nl-form"))return;
-    e.preventDefault();
-    var card=f.closest(".nl-card"),
-        input=f.querySelector('input[type="email"]'),
-        hp=f.querySelector('input[name="website"]'),
-        btn=f.querySelector("button"),
-        msg=card.querySelector(".nl-msg");
-    function say(t,kind){msg.textContent=t;msg.className="nl-msg show "+kind;}
-    var email=(input.value||"").trim().toLowerCase();
-    if(!RE.test(email)||email.length>254){say("Please enter a valid email address.","err");input.focus();return;}
-    btn.disabled=true;btn.textContent="Subscribing\u2026";msg.className="nl-msg";
-    fetch(API,{method:"POST",headers:{"content-type":"application/json"},
-      body:JSON.stringify({widgetId:f.getAttribute("data-widget"),email:email,website:hp?hp.value:""})})
-    .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j||{}};});})
-    .then(function(res){
-      var j=res.j;
-      if(!res.ok||j.error){say(j.error||"Something went wrong. Please try again.","err");btn.disabled=false;btn.textContent=btn.getAttribute("data-label");return;}
-      say(j.message||"Thank you! You are subscribed.","ok");
-      if(j.already){btn.disabled=false;btn.textContent=btn.getAttribute("data-label");return;}
-      card.classList.add("done");
-    })
-    .catch(function(){say("Something went wrong. Please try again.","err");btn.disabled=false;btn.textContent=btn.getAttribute("data-label");});
+(function () {
+  var forms = document.querySelectorAll('form.nl-form');
+  function fit() {
+    document.querySelectorAll('.nl-captcha').forEach(function (box) {
+      var k = Math.min(1, box.clientWidth / 304);
+      var c = box.firstElementChild;
+      c.style.transformOrigin = '0 0';
+      c.style.transform = k < 1 ? 'scale(' + k + ')' : '';
+      box.style.height = Math.round(78 * k) + 'px';
+    });
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  forms.forEach(function (f, i) {
+    var sent = false;
+    var wrap = f.parentNode;
+    var err = f.querySelector('.nl-error');
+    var ok = wrap.querySelector('.nl-success');
+    var btn = f.querySelector('.nl-btn');
+    var frame = document.createElement('iframe');
+    frame.name = 'nl-target-' + i;
+    frame.title = 'Newsletter submission';
+    frame.hidden = true;
+    frame.tabIndex = -1;
+    wrap.appendChild(frame);
+    f.target = frame.name;
+    frame.addEventListener('load', function () {
+      if (!sent) return;
+      sent = false;
+      f.hidden = true;
+      ok.hidden = false;
+    });
+    f.addEventListener('submit', function (e) {
+      err.hidden = true;
+      var r = f.querySelector('[name="g-recaptcha-response"]');
+      if (!r || !r.value) {
+        e.preventDefault();
+        err.textContent = 'Please tick the box to confirm you are not a robot.';
+        err.hidden = false;
+        return;
+      }
+      sent = true;
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+    });
   });
 })();
 </script>
+{%- else -%}
+<div class="mc nl-mc">
+  {{ nl_card }}
+</div>
+{%- endif -%}
