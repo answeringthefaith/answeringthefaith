@@ -1,0 +1,29 @@
+{%- comment -%}
+  Newsletter sign-up (SendRSS). Text and links come from _config.yml:
+  newsletter_title, newsletter_text, newsletter_widget, newsletter_url.
+  place="side"   -> box for the top of the right sidebar (loads the SendRSS widget)
+  place="footer" -> footer column (loads the SendRSS widget too)
+  If two widgets on one page ever misbehave, replace the footer <script> line
+  with: <a class="nl-btn" href="{{ site.newsletter_url }}" target="_blank" rel="noopener">Subscribe</a>
+{%- endcomment -%}
+{%- if include.place == "footer" -%}
+<section class="sf-col sf-newsletter" aria-labelledby="nl-foot-title">
+  <h3 id="nl-foot-title">{{ site.newsletter_title }}</h3>
+  <p class="nl-foot-text">{{ site.newsletter_text }}</p>
+  <div class="nl-form">
+    <script src="https://sendrss.com/api/v1/widget.js" data-widget="{{ site.newsletter_widget }}" async></script>
+    <noscript><a class="nl-btn" href="{{ site.newsletter_url }}" target="_blank" rel="noopener">Subscribe</a></noscript>
+  </div>
+</section>
+{%- else -%}
+<div class="mc nl-mc">
+  <h3 class="mc-h" id="nl-title">{{ site.newsletter_title }}</h3>
+  <div class="mc-box nl-box" aria-labelledby="nl-title">
+    <p class="nl-text">{{ site.newsletter_text }}</p>
+    <div class="nl-form">
+      <script src="https://sendrss.com/api/v1/widget.js" data-widget="{{ site.newsletter_widget }}" async></script>
+      <noscript><a class="nl-btn" href="{{ site.newsletter_url }}" target="_blank" rel="noopener">Subscribe</a></noscript>
+    </div>
+  </div>
+</div>
+{%- endif -%}
