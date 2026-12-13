@@ -1,9 +1,9 @@
 {%- comment -%}
-  Own newsletter card (no SendRSS widget script). Text comes from _config.yml:
-  newsletter_title, newsletter_text, newsletter_note, newsletter_button, newsletter_url.
+  Own newsletter card. Subscribes in place through the SendRSS API (no redirect, no widget script).
+  Settings come from _config.yml: newsletter_widget, newsletter_title, newsletter_text,
+  newsletter_note, newsletter_button, newsletter_url (only used if JavaScript is off).
   place="side"   -> top of the right sidebar
   place="footer" -> footer column
-  The form opens your hosted SendRSS sign-up page (newsletter_url) with the email attached.
 {%- endcomment -%}
 {%- assign nl_btn = site.newsletter_button | default: "Subscribe" -%}
 {%- assign nl_note = site.newsletter_note | default: "Free. No spam. Unsubscribe anytime." -%}
@@ -12,11 +12,46 @@
     <p class="nl-kicker">Newsletter</p>
     <h3 class="nl-title" id="{% if include.place == 'footer' %}nl-foot-title{% else %}nl-title{% endif %}">{{ site.newsletter_title }}</h3>
     <p class="nl-text">{{ site.newsletter_text }}</p>
-    <form class="nl-form" action="{{ site.newsletter_url }}" method="get" target="_blank" rel="noopener">
+    <form class="nl-form" data-widget="{{ site.newsletter_widget }}" novalidate>
       <label class="nl-sr" for="nl-email-{{ include.place }}">Email address</label>
       <input id="nl-email-{{ include.place }}" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
-      <button type="submit">{{ nl_btn }}</button>
+      <input class="nl-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" data-label="{{ nl_btn }}">{{ nl_btn }}</button>
     </form>
+    <p class="nl-msg" role="status" aria-live="polite"></p>
     <p class="nl-note">{{ nl_note }}</p>
+    <noscript><p class="nl-note"><a class="nl-link" href="{{ site.newsletter_url }}" target="_blank" rel="noopener">Subscribe on the sign-up page</a></p></noscript>
   </div>
 {%- if include.place == "footer" -%}</section>{%- else -%}</aside>{%- endif -%}
+<script>
+(function(){
+  if(window.__nlReady)return; window.__nlReady=1;
+  var API="https://sendrss.com/api/v1/subscribe";
+  var RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  document.addEventListener("submit",function(e){
+    var f=e.target;
+    if(!f||!f.classList||!f.classList.contains("nl-form"))return;
+    e.preventDefault();
+    var card=f.closest(".nl-card"),
+        input=f.querySelector('input[type="email"]'),
+        hp=f.querySelector('input[name="website"]'),
+        btn=f.querySelector("button"),
+        msg=card.querySelector(".nl-msg");
+    function say(t,kind){msg.textContent=t;msg.className="nl-msg show "+kind;}
+    var email=(input.value||"").trim().toLowerCase();
+    if(!RE.test(email)||email.length>254){say("Please enter a valid email address.","err");input.focus();return;}
+    btn.disabled=true;btn.textContent="Subscribing\u2026";msg.className="nl-msg";
+    fetch(API,{method:"POST",headers:{"content-type":"application/json"},
+      body:JSON.stringify({widgetId:f.getAttribute("data-widget"),email:email,website:hp?hp.value:""})})
+    .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j||{}};});})
+    .then(function(res){
+      var j=res.j;
+      if(!res.ok||j.error){say(j.error||"Something went wrong. Please try again.","err");btn.disabled=false;btn.textContent=btn.getAttribute("data-label");return;}
+      say(j.message||"Thank you! You are subscribed.","ok");
+      if(j.already){btn.disabled=false;btn.textContent=btn.getAttribute("data-label");return;}
+      card.classList.add("done");
+    })
+    .catch(function(){say("Something went wrong. Please try again.","err");btn.disabled=false;btn.textContent=btn.getAttribute("data-label");});
+  });
+})();
+</script>
