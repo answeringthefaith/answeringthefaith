@@ -22,7 +22,7 @@ The main source is *Kitab As-Sunnah*, compiled by ‘Abdullah, the son of Ahmad 
 
 The creed looks simple. The Quran is the speech of God, and God’s speech is not created. What makes it striking is how far the book carries it. It does not stop at the printed or spoken Quran. It also protects the reciter’s own voice from the word “created,” and it records respected scholars saying what should be done to those who disagree.
 
-This article sets out what these early reports say, examines the arguments behind them, and then looks at the hardest part to defend: the calls for execution. Along the way it explains the technical terms, places the speakers in time, and sets out how Sunni Muslims answer today. A glossary and further reading follow at the end. For a different route through the same debate, built around the Quran’s own wording, see our companion discussion in [*The Uncreated Recitation of the Quran*]({{ '/articles/islamic-dilemma/the-uncreated-recitation-of-the-quran/' | relative_url }}).
+This article sets out what these early reports say, examines the arguments behind them, and then looks at the hardest part to defend: the calls for execution. Along the way it explains the technical terms, places the speakers in time, and sets out how Sunni Muslims answer today. A glossary and further reading follow at the end. For a different route through the same debate, built around the Quran’s own wording.
 
 ## Main Discussion
 
