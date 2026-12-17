@@ -35,7 +35,7 @@
   var forms = document.querySelectorAll('form.nl-form');
   function fit() {
     document.querySelectorAll('.nl-captcha').forEach(function (box) {
-      var k = Math.min(1, box.clientWidth / 304);
+      var k = Math.min(0.6, box.clientWidth / 304);   // 0.6 = very small (about 182 x 47 px). Use 1 for full size.
       var c = box.firstElementChild;
       c.style.transformOrigin = '0 0';
       c.style.transform = k < 1 ? 'scale(' + k + ')' : '';
