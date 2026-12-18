@@ -18,10 +18,12 @@ tag_min_articles: 2
 newsletter_form: "https://answeringthefaith.ipzmarketing.com/f/qvnfwyvneqQ"   # where the form posts
 newsletter_group: "1"                                                         # Mailrelay group the visitor joins ("Default")
 newsletter_label: "Newsletter"
-newsletter_title: "Subscribe to Answering the Faith"
+newsletter_title: "Answering the Faith Newsletter"
 newsletter_text: "Join the newsletter to receive the latest updates in your inbox."
-newsletter_note: "Free. No spam. Confirm by email. Unsubscribe anytime."
-newsletter_success: "Almost done! We sent a confirmation email. Open it and click the link to confirm your subscription. If you do not see it within a few minutes, check your spam folder."
+newsletter_note: ""                                                              # small line under the form (leave empty for none)
+newsletter_success: "Please check your inbox and click the link to confirm your subscription."
+newsletter_invalid: "Please enter a valid email address!"
+newsletter_error: "An error occurred, please try again later."
 whatsapp: "255703338311"
 email: anthonywilliam8311@gmail.com
 verse_text: "Be ready always to give an answer to every man that asketh you a reason of the hope that is in you with meekness and fear."
