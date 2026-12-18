@@ -617,3 +617,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .sf-newsletter .nl-error{grid-area:err;font-size:.8rem}
 .sf-newsletter .nl-success{padding:10px 12px;border-radius:8px;font-size:.85rem}
 .sf-newsletter .nl-note{margin:8px 0 0;font-size:.74rem;color:#8d93a1}
+
+/* ---- Newsletter states (same as the Ghost form): spinner while sending, messages under the form ---- */
+.nl-btn{position:relative}
+.nl-btn[aria-busy=true]{color:transparent;cursor:progress}
+.nl-btn[aria-busy=true] span{visibility:hidden}
+.nl-btn[aria-busy=true]::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:nl-spin .7s linear infinite}
+.nl-input[aria-invalid=true]{border-color:#ff9a9a}
+.nl-success{margin:10px 0 0}
+@keyframes nl-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.nl-btn[aria-busy=true]::after{animation-duration:1.6s}}
