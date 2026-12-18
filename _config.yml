@@ -17,12 +17,11 @@ tag_min_articles: 2
 # Newsletter (Mailrelay). The card is built on this site and posts to Mailrelay.
 newsletter_form: "https://answeringthefaith.ipzmarketing.com/f/qvnfwyvneqQ"   # where the form posts
 newsletter_group: "1"                                                         # Mailrelay group the visitor joins ("Default")
-newsletter_sitekey: "6LdI_N8sAAAAAFfQMa25qv0DgaGIZfG38DgvJ5xC"                 # reCAPTCHA key from Mailrelay
 newsletter_label: "Newsletter"
 newsletter_title: "Subscribe to Answering the Faith"
 newsletter_text: "Join the newsletter to receive the latest updates in your inbox."
-newsletter_note: "Free. No spam. Unsubscribe anytime."
-newsletter_success: "Thank you for subscribing. If you do not see our email within a few minutes, please check your spam folder."
+newsletter_note: "Free. No spam. Confirm by email. Unsubscribe anytime."
+newsletter_success: "Almost done! We sent a confirmation email. Open it and click the link to confirm your subscription. If you do not see it within a few minutes, check your spam folder."
 whatsapp: "255703338311"
 email: anthonywilliam8311@gmail.com
 verse_text: "Be ready always to give an answer to every man that asketh you a reason of the hope that is in you with meekness and fear."
