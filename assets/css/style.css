@@ -594,7 +594,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .nl-input{width:100%;box-sizing:border-box;padding:14px 16px;border:1px solid #2f343f;border-radius:12px;background:#0f1115;color:#e8e6e3;font:inherit;font-size:1rem}
 .nl-input::placeholder{color:#8b91a0}
 .nl-input:focus{outline:2px solid #d4a24a;outline-offset:1px}
-.nl-captcha{width:100%;overflow:hidden}
 .nl-btn{width:100%;padding:14px 18px;border:1px solid #8a1c2b;border-radius:12px;background:#8a1c2b;color:#fff;font:inherit;font-size:1rem;font-weight:700;cursor:pointer;transition:background .2s}
 .nl-btn:hover,.nl-btn:focus-visible{background:#a3233a;border-color:#a3233a}
 .nl-btn:disabled{opacity:.7;cursor:default}
@@ -605,16 +604,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .nl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sf-newsletter .nl-card{background:#14161c}
 @media print{.nl-mc,.sf-newsletter{display:none!important}}
+
 /* ---- Footer newsletter: compact version (title, one line, email + Subscribe on one row) ---- */
 .sf-newsletter .nl-card{max-width:340px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
 .sf-newsletter .nl-card::before{display:none}
 .sf-newsletter .nl-label{display:none}
 .sf-newsletter .nl-title{margin:0 0 6px;font:600 .88rem var(--sans);letter-spacing:.03em;text-transform:uppercase;color:#d9dce3}
 .sf-newsletter .nl-text{margin:0 0 12px;font-size:.88rem;line-height:1.45;color:#c3c8d4}
-.sf-newsletter .nl-form{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"in btn" "cap cap" "err err";gap:8px;align-items:stretch}
+.sf-newsletter .nl-form{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"in btn" "err err";gap:8px;align-items:stretch}
 .sf-newsletter .nl-input{grid-area:in;min-width:0;padding:10px 12px;border-radius:8px;font-size:.9rem}
 .sf-newsletter .nl-btn{grid-area:btn;width:auto;padding:10px 16px;border-radius:8px;font-size:.88rem;white-space:nowrap}
-.sf-newsletter .nl-captcha{grid-area:cap}
 .sf-newsletter .nl-error{grid-area:err;font-size:.8rem}
 .sf-newsletter .nl-success{padding:10px 12px;border-radius:8px;font-size:.85rem}
 .sf-newsletter .nl-note{margin:8px 0 0;font-size:.74rem;color:#8d93a1}
