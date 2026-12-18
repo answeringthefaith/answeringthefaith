@@ -1,9 +1,10 @@
 {%- comment -%}
   Newsletter card (Mailrelay). Settings are in _config.yml (newsletter_*).
   place="side"   -> card at the top of the right sidebar
-  place="footer" -> card in the footer; also loads the reCAPTCHA script and the small
-                    submit script ONCE per page (the footer comes after the sidebar).
+  place="footer" -> card in the footer; also loads the small submit script ONCE per page (the footer comes after the sidebar).
   The form posts to Mailrelay in a hidden frame, so the visitor stays on the page.
+  There is no captcha: bots are stopped by the hidden "anotheremail" trap field, and every address must be
+  confirmed by a link in the confirmation email before it is subscribed (set in Mailrelay).
 {%- endcomment -%}
 {%- capture nl_card -%}
 <div class="nl-card">
@@ -16,7 +17,6 @@
     <input type="hidden" name="subscriber[group_ids][]" value="{{ site.newsletter_group }}" />
     <label class="nl-sr" for="nl-email-{{ include.place }}">Your email address</label>
     <input class="nl-input" type="email" name="subscriber[email]" id="nl-email-{{ include.place }}" placeholder="Your email address" autocomplete="email" required />
-    <div class="nl-captcha"><div class="g-recaptcha" data-sitekey="{{ site.newsletter_sitekey }}" data-theme="dark"></div></div>
     <button class="nl-btn" type="submit">Subscribe</button>
     <p class="nl-error" role="alert" hidden></p>
   </form>
@@ -29,21 +29,9 @@
 <section class="sf-col sf-newsletter" aria-label="{{ site.newsletter_title }}">
   {{ nl_card }}
 </section>
-<script src="https://www.recaptcha.net/recaptcha/enterprise.js" async defer></script>
 <script>
 (function () {
   var forms = document.querySelectorAll('form.nl-form');
-  function fit() {
-    document.querySelectorAll('.nl-captcha').forEach(function (box) {
-      var k = Math.min(0.6, box.clientWidth / 304);   // 0.6 = very small (about 182 x 47 px). Use 1 for full size.
-      var c = box.firstElementChild;
-      c.style.transformOrigin = '0 0';
-      c.style.transform = k < 1 ? 'scale(' + k + ')' : '';
-      box.style.height = Math.round(78 * k) + 'px';
-    });
-  }
-  fit();
-  window.addEventListener('resize', fit);
   forms.forEach(function (f, i) {
     var sent = false;
     var wrap = f.parentNode;
@@ -65,13 +53,6 @@
     });
     f.addEventListener('submit', function (e) {
       err.hidden = true;
-      var r = f.querySelector('[name="g-recaptcha-response"]');
-      if (!r || !r.value) {
-        e.preventDefault();
-        err.textContent = 'Please tick the box to confirm you are not a robot.';
-        err.hidden = false;
-        return;
-      }
       sent = true;
       btn.disabled = true;
       btn.textContent = 'Sending…';
