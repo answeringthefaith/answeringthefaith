@@ -1,0 +1,60 @@
+---
+layout: default
+---
+{%- comment -%}
+  Reading layout for the plain pages (About, Contact, Privacy Policy, Disclaimer).
+  Same look as an article: breadcrumb, big title, byline, intro line, contents list, text, and the right-hand column.
+  In a page's front matter you can set:
+    excerpt:    the intro line under the title (also used as the search-engine description)
+    updated:    a date, shown as "Updated 18 December 2026"
+    css_class:  an extra class for that page's own styling (Contact uses "contactpage")
+{%- endcomment -%}
+{% include data.html %}
+<div class="layout"><div class="col-main">
+<article class="ap prose {{ page.css_class }}">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a> / {{ page.title }}</nav>
+  <h1>{{ page.title }}</h1>
+  <div class="ap-meta">{% if page.updated %}Updated {{ page.updated | date: "%-d %B %Y" }}{% else %}By {{ site.author_full }}{% endif %}</div>
+  {% if page.excerpt %}<p class="ap-lead">{{ page.excerpt }}</p>{% endif %}
+  <nav class="toc" id="toc" aria-label="Contents" hidden></nav>
+  {{ content }}
+</article>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Home","item":{{ '/' | absolute_url | jsonify }}},
+{"@type":"ListItem","position":2,"name":{{ page.title | jsonify }},"item":{{ page.url | absolute_url | jsonify }}}
+]}
+</script>
+</div><aside class="col-side">
+{% include main-categories.html %}
+
+{%- if arts.size > 0 %}
+<section id="latest-articles">
+  <div class="sec-head"><h2>Latest Articles</h2><a href="{{ '/articles/' | relative_url }}">All articles →</a></div>
+  <div class="topics">
+    {%- for p in arts limit: 5 %}
+    <a href="{{ p.url | relative_url }}" class="topic"><b>{{ p.title }}</b><span>{{ p.excerpt }}</span></a>
+    {%- endfor %}
+  </div>
+</section>
+{%- endif %}
+</aside></div>
+<script>
+(function(){
+  var box=document.getElementById("toc"),art=document.querySelector("article.prose");
+  if(box&&art){
+    var hs=[].slice.call(art.querySelectorAll("h2")).filter(function(h){return !h.closest(".author-card,.sec-head,.takeaways");});
+    if(hs.length>=4){
+      var t=document.createElement("b");t.textContent="Contents";
+      var ol=document.createElement("ol");
+      hs.forEach(function(h,i){
+        if(!h.id)h.id="sec-"+(i+1);
+        var li=document.createElement("li"),a=document.createElement("a");
+        a.href="#"+h.id;a.textContent=h.textContent;
+        li.appendChild(a);ol.appendChild(li);
+      });
+      box.appendChild(t);box.appendChild(ol);box.hidden=false;
+    }
+  }
+})();
+</script>
