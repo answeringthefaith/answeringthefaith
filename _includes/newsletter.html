@@ -1,27 +1,30 @@
 {%- comment -%}
-  Newsletter card (Mailrelay). Settings are in _config.yml (newsletter_*).
+  Newsletter form (Mailrelay). Settings are in _config.yml (newsletter_*).
+  Works like the Ghost sign-up form: title, one line, email + Subscribe on one row.
+    - bad address       -> "Please enter a valid email address!" under the form
+    - sending           -> the button shows a small spinner and is disabled
+    - success           -> "Please check your inbox and click the link to confirm your subscription."
+    - network problem   -> "An error occurred, please try again later."
   place="side"   -> card at the top of the right sidebar
-  place="footer" -> card in the footer; also loads the small submit script ONCE per page (the footer comes after the sidebar).
-  The form posts to Mailrelay in a hidden frame, so the visitor stays on the page.
-  There is no captcha: bots are stopped by the hidden "anotheremail" trap field, and every address must be
-  confirmed by a link in the confirmation email before it is subscribed (set in Mailrelay).
+  place="footer" -> card in the footer; also loads the small script ONCE per page (the footer comes after the sidebar).
+  No captcha: the hidden "anotheremail" field catches bots, and Mailrelay sends the confirmation email.
 {%- endcomment -%}
 {%- capture nl_card -%}
 <div class="nl-card">
   <p class="nl-label">{{ site.newsletter_label }}</p>
   <h3 class="nl-title" id="nl-title-{{ include.place }}">{{ site.newsletter_title }}</h3>
   <p class="nl-text">{{ site.newsletter_text }}</p>
-  <form class="nl-form" action="{{ site.newsletter_form }}" accept-charset="UTF-8" method="post" aria-labelledby="nl-title-{{ include.place }}">
+  <form class="nl-form" action="{{ site.newsletter_form }}" accept-charset="UTF-8" method="post" novalidate aria-labelledby="nl-title-{{ include.place }}" data-invalid="{{ site.newsletter_invalid | escape }}" data-error="{{ site.newsletter_error | escape }}">
     <input type="text" name="anotheremail" tabindex="-1" autocomplete="new-password" aria-hidden="true" style="position:absolute;left:-5000px" />
     <input type="hidden" name="subscriber[group_ids][]" value="" />
     <input type="hidden" name="subscriber[group_ids][]" value="{{ site.newsletter_group }}" />
     <label class="nl-sr" for="nl-email-{{ include.place }}">Your email address</label>
-    <input class="nl-input" type="email" name="subscriber[email]" id="nl-email-{{ include.place }}" placeholder="Your email address" autocomplete="email" required />
-    <button class="nl-btn" type="submit">Subscribe</button>
+    <input class="nl-input" type="email" name="subscriber[email]" id="nl-email-{{ include.place }}" placeholder="Your email address" autocomplete="email" inputmode="email" />
+    <button class="nl-btn" type="submit"><span>Subscribe</span></button>
     <p class="nl-error" role="alert" hidden></p>
   </form>
   <p class="nl-success" role="status" hidden>{{ site.newsletter_success }}</p>
-  <p class="nl-note">{{ site.newsletter_note }}</p>
+  {%- if site.newsletter_note != "" %}<p class="nl-note">{{ site.newsletter_note }}</p>{% endif %}
   <noscript><p class="nl-note"><a href="{{ site.newsletter_form }}" target="_blank" rel="noopener">Open the sign-up form</a> (JavaScript is needed for the box above).</p></noscript>
 </div>
 {%- endcapture -%}
@@ -31,32 +34,42 @@
 </section>
 <script>
 (function () {
-  var forms = document.querySelectorAll('form.nl-form');
-  forms.forEach(function (f, i) {
-    var sent = false;
-    var wrap = f.parentNode;
-    var err = f.querySelector('.nl-error');
-    var ok = wrap.querySelector('.nl-success');
-    var btn = f.querySelector('.nl-btn');
-    var frame = document.createElement('iframe');
-    frame.name = 'nl-target-' + i;
-    frame.title = 'Newsletter submission';
-    frame.hidden = true;
-    frame.tabIndex = -1;
-    wrap.appendChild(frame);
-    f.target = frame.name;
-    frame.addEventListener('load', function () {
-      if (!sent) return;
-      sent = false;
-      f.hidden = true;
-      ok.hidden = false;
-    });
+  document.querySelectorAll('form.nl-form').forEach(function (f) {
+    var box = f.parentNode,
+        input = f.querySelector('.nl-input'),
+        btn = f.querySelector('.nl-btn'),
+        err = f.querySelector('.nl-error'),
+        ok = box.querySelector('.nl-success'),
+        trap = f.querySelector('[name="anotheremail"]'),
+        busy = false;
+
+    function showError(msg) { ok.hidden = true; err.textContent = msg; err.hidden = false; }
+    function finish(good) {
+      busy = false; btn.disabled = false; btn.removeAttribute('aria-busy');
+      if (good) { err.hidden = true; input.value = ''; ok.hidden = false; }
+    }
+
     f.addEventListener('submit', function (e) {
-      err.hidden = true;
-      sent = true;
-      btn.disabled = true;
-      btn.textContent = 'Sending…';
+      e.preventDefault();
+      if (busy) return;
+      err.hidden = true; ok.hidden = true;
+      var email = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        input.setAttribute('aria-invalid', 'true');
+        showError(f.getAttribute('data-invalid') || 'Please enter a valid email address!');
+        input.focus();
+        return;
+      }
+      input.removeAttribute('aria-invalid');
+      if (trap && trap.value) { finish(true); return; }          /* a bot filled the hidden field: pretend it worked */
+      busy = true; btn.disabled = true; btn.setAttribute('aria-busy', 'true');
+      var body = new URLSearchParams(new FormData(f));
+      body.set('subscriber[email]', email);
+      fetch(f.action, { method: 'POST', mode: 'no-cors', credentials: 'omit', body: body })
+        .then(function () { finish(true); })
+        .catch(function () { finish(false); showError(f.getAttribute('data-error') || 'An error occurred, please try again later.'); });
     });
+    input.addEventListener('input', function () { input.removeAttribute('aria-invalid'); });
   });
 })();
 </script>
