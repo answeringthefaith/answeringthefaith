@@ -1,11 +1,12 @@
 # Featured topics on the home page (the first three are shown).
 # "query" is the word searched when a reader clicks the topic.
+# Keep these matched to articles that exist, so a click never lands on empty results.
 - title: Deity of Christ
   description: Jesus in the New Testament and the early church
   query: jesus
-- title: Creation & Genesis
-  description: Scripture, history and the origin of the world
-  query: creation
-- title: Quranic Variants
-  description: Textual questions in the Islamic dilemma series
-  query: quranic
+- title: Messianic Prophecy
+  description: Isaiah 53 and the Suffering Servant
+  query: isaiah
+- title: The Quran and the Mihna
+  description: Was the Quran created? The early Sunni debate
+  query: quran
