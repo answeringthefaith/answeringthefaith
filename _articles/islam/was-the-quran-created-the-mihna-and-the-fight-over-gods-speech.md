@@ -1,4 +1,6 @@
 ---
+redirect_from:
+  - /articles/islamic-dillema/was-the-quran-created-the-mihna-and-the-fight-over-gods-speech/
 title: "Was the Quran Created? The Mihna and the Fight over God’s Speech"
 seo_title: "Was the Quran Created? A Christian Analysis of the Mihna"
 author: Anthony William
