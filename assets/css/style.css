@@ -344,11 +344,15 @@ img,video,iframe,svg{max-width:100%}
 .mc-box li.mc-empty{padding:13px 0}
 
 /* Daily verse: framed card */
-.verse-bar{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;margin:32px 0;padding:20px 8px;text-align:center}
-.verse-bar .vb-label{width:auto;font-family:var(--serif);font-size:1.15rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--accent)}
+.verse-bar{display:flex;flex-direction:column;align-items:center;gap:0;margin:32px 0;padding:24px 8px;text-align:center}
+.verse-bar .vb-label{width:auto;font-family:var(--serif);font-size:.8rem;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--accent)}
+.verse-bar .vb-orn{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 22px;color:var(--gold);font-size:1.25rem;line-height:1}
+.verse-bar .vb-orn i{display:block;width:70px;height:1px;background:var(--gold)}
 .verse-bar .vb-body{flex:none;width:100%}
-.verse-bar .vb-text{font-size:clamp(1.55rem,1.2rem + 1.4vw,2.15rem);font-weight:600;line-height:1.32;max-width:30em;margin:0 auto;text-wrap:balance}
-.verse-bar .vb-ref{margin-top:20px;font-size:.82rem;color:var(--accent)}
+.verse-bar .vb-text{font-size:clamp(1.55rem,1.2rem + 1.4vw,2.15rem);font-style:italic;font-weight:500;line-height:1.4;max-width:27em;margin:0 auto;text-wrap:balance}
+.verse-bar .vb-text b{font-style:normal;font-weight:600;color:var(--accent);font-size:1.5em;line-height:1}
+.verse-bar .vb-ref{margin-top:22px;font-size:.95rem;font-weight:500;letter-spacing:.2em;font-variant:small-caps;text-transform:none;color:var(--gold)}
+.verse-bar .vb-ref::before,.verse-bar .vb-ref::after{content:"\2014";margin:0 .6em}
 
 /* Main Categories: "View all" link when a category has more than five items */
 .mc-box li.mc-more a{color:var(--accent);font-size:.88rem;font-weight:600}
