@@ -73,12 +73,13 @@
   /* ---------- Daily verse (changes every 5 minutes; only on pages that have a verse bar) ---------- */
   var VV=(window.VERSES||[]);
   function pickVerse(){var n=new Date(),day=Math.floor((n.getTime()-n.getTimezoneOffset()*60000)/864e5),slot=Math.floor((n.getHours()*60+n.getMinutes())/5);return VV[(slot+day*7)%VV.length]}
+  function setText(el,s){var m=s.match(/^([^\p{L}]*)(\p{L})([\s\S]*)$/u);el.textContent="";if(!m){el.textContent=s;return}if(m[1])el.appendChild(document.createTextNode(m[1]));var b=document.createElement("b");b.textContent=m[2];el.appendChild(b);el.appendChild(document.createTextNode(m[3]))}
   function showVerse(fade){
     if(!VV.length)return;var v=pickVerse();
     document.querySelectorAll(".verse-bar").forEach(function(b){
       var t=b.querySelector(".vb-text"),r=b.querySelector(".vb-ref");
       if(t.textContent===v.text)return;
-      var set=function(){t.textContent=v.text;r.textContent=v.ref;t.style.opacity=1;r.style.opacity=1};
+      var set=function(){setText(t,v.text);r.textContent=v.ref;t.style.opacity=1;r.style.opacity=1};
       if(fade){t.style.opacity=0;r.style.opacity=0;setTimeout(set,350)}else set();
     });
   }
