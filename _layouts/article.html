@@ -55,7 +55,8 @@ layout: default
   </section>
   {% endif %}
   {%- if page.series -%}
-  {%- assign ser = arts | where: "series", page.series | sort: "date" -%}
+  {%- assign skey = "date" -%}{%- if page.series_part -%}{%- assign skey = "series_part" -%}{%- endif -%}
+  {%- assign ser = arts | where: "series", page.series | sort: skey -%}
   {%- if ser.size > 1 %}
   <nav class="series" aria-label="Series: {{ page.series | escape }}">
     <b>Series: {{ page.series }}</b>
