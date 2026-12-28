@@ -14,6 +14,7 @@ key_takeaways:
   - "Joseph is called “son of David,” which links the birth to the royal house addressed in Isaiah 7."
   - "The name Immanuel frames the Gospel, from the first chapter to the last verse."
   - "Matthew’s reading does not require us to erase what Isaiah meant in Ahaz’s day."
+  - "The incarnation joins Jesus’ identity to His work: God with us comes to save us from our sins."
 ---
 
 ## Introduction
@@ -32,7 +33,7 @@ Then Matthew adds that all this happened to fulfill what the Lord had spoken thr
 > *Idou hē parthenos en gastri hexei kai texetai huion, kai kalesousin to onoma autou Emmanouēl.*  
 > “Behold, the virgin shall be with child, and bear a Son, and they shall call His name Immanuel.” ([Matthew 1:23](https://www.biblegateway.com/passage/?search=Matthew+1%3A23&version=NKJV))
 
-The wording is close to the Greek Septuagint, including *parthenos*. One change stands out. The Greek of Isaiah reads “you shall call,” while Matthew writes “**they** shall call.” The name is now confessed by many: the people whom Jesus saves will say that in Him God is with them. The meaning of *parthenos* is examined in [‘Almah and Betulah]({{ '/articles/bible/almah-and-betulah-in-isaiah-7-14/' | relative_url }}).
+The wording is close to the Greek Septuagint, including *parthenos*. One change stands out. The Greek of Isaiah reads “you shall call,” while Matthew writes “**they** shall call.” The name is now confessed by many: the people whom Jesus saves will say that in Him God is with them. The meaning of *parthenos* is examined in [‘Almah and Betulah]({{ '/articles/christian-theology/almah-and-betulah-in-isaiah-7-14/' | relative_url }}).
 
 ## Why does “son of David” matter?
 
@@ -59,7 +60,7 @@ Christians have explained this in different ways:
 - **Typology.** The earlier Immanuel was a pattern of God’s saving presence, which Jesus embodies in full. This matches Matthew’s practice elsewhere.
 - **A widening hope.** Isaiah 7 cannot be separated from chapters 9 and 11. The Immanuel theme grows into a ruler greater than any king of Judah had been.
 
-These can be combined. The main point is that a near meaning does not cancel a fuller one. The [historical article]({{ '/articles/bible/isaiah-7-14-immanuel-sign-historical-context/' | relative_url }}) sets out the near meaning.
+These can be combined. The main point is that a near meaning does not cancel a fuller one. The [historical article]({{ '/articles/christian-theology/isaiah-7-14-immanuel-sign-historical-context/' | relative_url }}) sets out the near meaning.
 
 ## Why is “God with us” so important?
 
@@ -99,6 +100,28 @@ Matthew’s first words can be read as “the book of the genesis of Jesus Chris
 
 The early Church held the two themes together. Ignatius of Antioch, writing early in the second century, speaks of Mary’s virginity and childbearing as a mystery accomplished by God (*Ephesians* 19).
 
+## What does Immanuel teach about the incarnation?
+
+The Church’s doctrine of the **incarnation** says that the eternal Son took a true human nature without ceasing to be God. John writes that the Word became flesh ([John 1:14](https://www.biblegateway.com/passage/?search=John+1%3A14&version=NKJV)). Paul says that He took “the form of a bondservant” ([Philippians 2:6-7](https://www.biblegateway.com/passage/?search=Philippians+2%3A6-7&version=NKJV)).
+
+The Council of Chalcedon in AD 451 confessed one person in two natures, divine and human, without confusion, change, division or separation. It did not invent “God with us.” It guarded the meaning of it against explanations that lost either His deity or His humanity. See [The Hypostatic Union]({{ '/articles/christian-theology/hypostatic-union-one-person-two-natures/' | relative_url }}).
+
+The phrase “God with us” does not settle this alone, since a name can speak of what God does through someone. The weight comes from what Matthew shows about Jesus: He is worshiped ([Matthew 28:17](https://www.biblegateway.com/passage/?search=Matthew+28%3A17&version=NKJV)), He shares the one divine name with the Father and the Spirit ([Matthew 28:19](https://www.biblegateway.com/passage/?search=Matthew+28%3A19&version=NKJV)) and He promises His own presence always.
+
+## Why did salvation require God with us?
+
+Matthew joins the name Immanuel to salvation from sins. If Jesus is truly man, He can stand with us and for us. He shared flesh and blood so that through death He might defeat the one who had its power ([Hebrews 2:14-17](https://www.biblegateway.com/passage/?search=Hebrews+2%3A14-17&version=NKJV)). If He is truly God, His saving work is God’s own act and not only the courage of a good man.
+
+This is why the incarnation leads to the cross and resurrection. Jesus says that He came “to give His life a ransom for many” ([Matthew 20:28](https://www.biblegateway.com/passage/?search=Matthew+20%3A28&version=NKJV)). The child in the first chapter is the crucified and risen Lord of the last.
+
+## How strong is the historical case?
+
+Matthew and Luke tell the birth in very different ways, with different people and scenes. Yet both say that Mary conceived by the Holy Spirit while betrothed to Joseph, and both place the birth in Bethlehem in the days of Herod. Many scholars judge that neither writer copied the other’s birth account, which suggests that the core claim is older than both.
+
+A fair defense also admits the difficulties. Mark and John give no birth story, and Paul does not mention a virgin. Silence is not denial, but it is not support either. Harmonizing the two accounts raises real questions, and historians disagree about them.
+
+The virginal conception cannot be tested as a laboratory event can. Christians receive it as part of a wider case whose center is the resurrection ([1 Corinthians 15:14-17](https://www.biblegateway.com/passage/?search=1+Corinthians+15%3A14-17&version=NKJV)). If God raised Jesus from the dead, a unique beginning to His human life is far from unreasonable. If someone has ruled out all miracles in advance, the discussion must start with that assumption.
+
 ## Conclusion
 
 Matthew reads Isaiah from the far side of what he believed God had done in Jesus. He sees a house of David in need, a sign from God and a name that says God has not abandoned His people. In Ahaz’s day that presence meant rescue and warning. In Jesus, Matthew announces, God is with us to save from sin, and to stay.
@@ -114,6 +137,3 @@ Read [Matthew 1:18-25](https://www.biblegateway.com/passage/?search=Matthew+1%3A
 - Richard B. Hays, *Echoes of Scripture in the Gospels* (Baylor University Press, 2016).
 
 These works use different methods and reach different conclusions.
-
-**Published:** 26 December 2026  
-**Author:** Anthony William
