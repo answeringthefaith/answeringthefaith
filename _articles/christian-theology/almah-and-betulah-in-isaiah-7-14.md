@@ -14,6 +14,7 @@ key_takeaways:
   - "Betulah often means a virgin, but its use varies with context."
   - "The Septuagint translated ‘almah as parthenos before Christianity, so the choice was not a Christian invention."
   - "The Christian case for the virgin birth does not rest on one Hebrew noun."
+  - "The virginal conception concerns how the eternal Son became man; it is not the beginning of His existence."
 ---
 
 ## Introduction
@@ -69,7 +70,7 @@ Both are arguments from a word Isaiah did *not* use. They carry limited weight. 
 - **Harah** means “pregnant.” With *hinneh* (“look”) it may describe something present or something about to happen.
 - **Ve-yoledet** is a participle, “bearing.” It takes its time from the context.
 
-If the woman is already pregnant and already known to the court, the first fulfillment is not a virginal conception. If the announcement looks forward, the grammar still does not say *how* she will conceive. The [historical setting]({{ '/articles/bible/isaiah-7-14-immanuel-sign-historical-context/' | relative_url }}) must be weighed with the words.
+If the woman is already pregnant and already known to the court, the first fulfillment is not a virginal conception. If the announcement looks forward, the grammar still does not say *how* she will conceive. The [historical setting]({{ '/articles/christian-theology/isaiah-7-14-immanuel-sign-historical-context/' | relative_url }}) must be weighed with the words.
 
 ## Why does the Greek say parthenos?
 
@@ -112,11 +113,39 @@ No. When the Revised Standard Version printed “young woman” in Isaiah 7:14 i
 
 A translator of Isaiah is asked what the Hebrew says. A reader of Matthew is asked what Matthew claims. A person may translate *‘almah* as “young woman” and believe wholeheartedly that Jesus was conceived by the Holy Spirit. Others keep “virgin” because they read Isaiah in the light of the whole Bible. The disagreement over the English word need not be a disagreement over Christ.
 
+## Why does the virgin birth matter theologically?
+
+The word study serves a larger question. What does the Church confess when it says that Jesus was “conceived by the Holy Spirit, born of the Virgin Mary”?
+
+**Salvation begins with God.** Jesus is not the best result of human effort. He is God’s gift. [John 1:13](https://www.biblegateway.com/passage/?search=John+1%3A13&version=NKJV) uses similar language of believers, whose new birth does not come from the will of man.
+
+**The Son is truly human.** He is “born of a woman” ([Galatians 4:4](https://www.biblegateway.com/passage/?search=Galatians+4%3A4&version=NKJV)). He receives His humanity from Mary and does not merely appear to be a man.
+
+**The Son did not begin at Bethlehem.** The virginal conception does not create a new divine being. The Word who “was God” became flesh ([John 1:1](https://www.biblegateway.com/passage/?search=John+1%3A1&version=NKJV), [John 1:14](https://www.biblegateway.com/passage/?search=John+1%3A14&version=NKJV)). The miracle is the manner of His coming as man, not the start of His existence.
+
+A virgin birth taken alone would not prove that someone is God. Adam had no human father and was not divine. The Christian case for the deity of Christ draws on the whole New Testament witness.
+
+## Is the doctrine built on a mistranslation?
+
+The objection usually runs like this: Isaiah wrote “young woman,” the Greek wrongly said “virgin,” and Christians then created a story to match. Each step can be tested.
+
+1. **Is *parthenos* an impossible rendering?** No. An unmarried young woman would normally be expected to be a virgin, and Genesis 24:43 already uses *parthenos* for *‘almah*.
+2. **Did the story depend on the word?** Luke reports the virginal conception without quoting Isaiah 7:14 as a fulfillment formula ([Luke 1:26-38](https://www.biblegateway.com/passage/?search=Luke+1%3A26-38&version=NKJV)).
+3. **Would the verse naturally produce the story?** There is little evidence that Jews before Jesus expected the Messiah to be born of a virgin because of it.
+
+This answer removes a weak objection. It does not by itself prove the miracle. That question depends on the Gospel witness and on whether there is a God who can act.
+
+## How might this sound in conversation?
+
+Suppose a friend says, “Your Bible got the word wrong.” A calm reply could be: “You are right that *‘almah* does not by itself mean virgin. It does not rule it out either, and Jewish translators chose *parthenos* before Jesus was born. Could we read Isaiah 7 and Matthew 1 together?”
+
+Such a reply is honest and invites the person to the text. Peter asks believers to give a defense “with meekness and fear” ([1 Peter 3:15](https://www.biblegateway.com/passage/?search=1+Peter+3%3A15&version=NKJV)). Winning a point about a noun matters less than helping someone see Christ clearly.
+
 ## Conclusion
 
 *‘Almah* names a young woman and allows that she is a virgin. *Betulah* usually speaks more directly of virginity but still depends on context. *Parthenos* shows that an early Jewish translator could read Isaiah in a way that Matthew later found fitting.
 
-The words open a door. They do not by themselves walk through it. For that, see [Matthew’s use of Isaiah 7:14]({{ '/articles/bible/matthew-and-isaiah-7-14-fulfillment/' | relative_url }}).
+The words open a door. They do not by themselves walk through it. For that, see [Matthew’s use of Isaiah 7:14]({{ '/articles/christian-theology/matthew-and-isaiah-7-14-fulfillment/' | relative_url }}).
 
 ## Sources and further reading
 
@@ -124,6 +153,3 @@ The words open a door. They do not by themselves walk through it. For that, see 
 - **Lexicons:** Brown, Driver and Briggs, *A Hebrew and English Lexicon of the Old Testament* (Clarendon, 1907); Koehler, Baumgartner and Stamm, *The Hebrew and Aramaic Lexicon of the Old Testament* (Brill, 1994–2000). See the entries for עַלְמָה and בְּתוּלָה.
 - **Studies:** Gordon J. Wenham, “*Betulah* ‘A Girl of Marriageable Age’,” *Vetus Testamentum* 22 (1972); Karen H. Jobes and Moisés Silva, *Invitation to the Septuagint*, 2nd ed. (Baker Academic, 2015).
 - **Ancient sources:** Justin Martyr, [*Dialogue with Trypho*](https://www.newadvent.org/fathers/0128.htm); Irenaeus, *Against Heresies* 3.21.
-
-**Published:** 27 December 2026  
-**Author:** Anthony William
